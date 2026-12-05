@@ -1,0 +1,244 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-agua" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ba7f2"/><stop offset="1" stop-color="#1a73d6"/></linearGradient>
+    <linearGradient id="g-energia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf1f"/><stop offset="1" stop-color="#ff9c0a"/></linearGradient>
+    <linearGradient id="g-ambiente" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc62d"/><stop offset="1" stop-color="#2c963b"/></linearGradient>
+    <linearGradient id="g-comunidade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a84fd0"/><stop offset="1" stop-color="#7a2d9c"/></linearGradient>
+    <symbol id="pi-agua" viewBox="0 0 24 24"><path d="M12 2.6c-.4.5-6.4 7.4-6.4 11.6a6.4 6.4 0 0 0 12.8 0C18.4 10 12.4 3.1 12 2.6z"/></symbol>
+    <symbol id="pi-energia" viewBox="0 0 24 24"><path d="M14 1.8 4.6 13.7h6.1L9.5 22.2l9.9-12.8h-6.2L14 1.8z"/></symbol>
+    <symbol id="pi-ambiente" viewBox="0 0 24 24"><path d="M20.8 3.2C11.2 3.2 4.3 8.2 4.3 15.4c0 1.5.4 2.9 1 4.1 2.4-5.6 6.3-9 10.6-11-3.6 2.7-6.6 6.3-8.4 10.9 1.4 1 3.1 1.5 5 1.5 6.8 0 9.6-7.1 8.3-17.7z"/></symbol>
+    <symbol id="pi-comunidade" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><circle cx="5.4" cy="8.9" r="2.4"/><circle cx="18.6" cy="8.9" r="2.4"/><path d="M6.2 20.6c0-3.7 2.6-6.5 5.8-6.5s5.8 2.8 5.8 6.5z"/><path d="M.9 19.7c0-3 2-5.2 4.4-5.2 1 0 2 .3 2.7.9-1.4 1.3-2.2 2.9-2.4 4.3z"/><path d="M23.1 19.7c0-3-2-5.2-4.4-5.2-1 0-2 .3-2.7.9 1.4 1.3 2.2 2.9 2.4 4.3z"/></symbol>
+    <symbol id="marca-visor" viewBox="0 0 64 64">
+      <path d="M32 32 2 32A30 30 0 0 1 32 2Z" fill="url(#g-agua)"/>
+      <path d="M32 32 32 2A30 30 0 0 1 62 32Z" fill="url(#g-energia)"/>
+      <path d="M32 32 62 32A30 30 0 0 1 32 62Z" fill="url(#g-comunidade)"/>
+      <path d="M32 32 32 62A30 30 0 0 1 2 32Z" fill="url(#g-ambiente)"/>
+      <g fill="#fff">
+        <use href="#pi-agua" x="9.6" y="9.6" width="14.2" height="14.2"/>
+        <use href="#pi-energia" x="40.2" y="9.6" width="14.2" height="14.2"/>
+        <use href="#pi-ambiente" x="9.2" y="39.8" width="15.2" height="15.2"/>
+        <use href="#pi-comunidade" x="38.4" y="39.2" width="17.2" height="17.2"/>
+      </g>
+      <path d="M32 0V64M0 32H64" style="stroke: var(--marca-fundo, #0a1426)" stroke-width="2.4"/>
+      <circle cx="32" cy="32" r="13.6" style="fill: var(--marca-fundo, #0a1426)"/>
+      <circle cx="32" cy="32" r="12.2" fill="#fff"/>
+      <g fill="#0b1b33"><rect x="24.6" y="32.6" width="3.8" height="5.6" rx=".8"/><rect x="30.1" y="28.9" width="3.8" height="9.3" rx=".8"/><rect x="35.6" y="24.6" width="3.8" height="13.6" rx=".8"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="topo painel">
+    <div class="marca">
+      <svg class="emblema" viewBox="0 0 64 64" role="img" aria-label="VISOR emblem: water, energy, environment and community around a bar chart"><use href="#marca-visor"/></svg>
+      <div>
+        <h1>VISOR <span class="piloto" title="The 21 monitored sites are simulated; the context layers marked REAL use public data">Pilot · simulated sites</span></h1>
+        <p class="descritor">Verified Infrastructure Standards, Oversight &amp; Reporting</p>
+      </div>
+    </div>
+    <div class="papeis-rolo">
+      <div class="papeis" role="tablist" aria-label="Who is looking">
+        <button role="tab" id="papel-amb" data-papel="amb" aria-selected="true">Environmental agency</button>
+        <button role="tab" id="papel-rec" data-papel="rec" aria-selected="false">Tax authority</button>
+        <button role="tab" id="papel-ons" data-papel="ons" aria-selected="false">ONS &amp; ANA</button>
+        <button role="tab" id="papel-pub" data-papel="pub" aria-selected="false">Public</button>
+      </div>
+    </div>
+    <div class="relogio">
+      <span class="data-sim" title="The pilot's simulated day. It moves only the 21 simulated sites; the real data stay as read on 4 Dec 2026."><span class="olho">Simulated date</span><output id="relogio">15 MAR 2027</output></span>
+      <button class="bt" id="mais7" data-avanca="7">+7 days</button>
+      <button class="bt" id="mais30" data-avanca="30">+30</button>
+      <button class="bt" id="recomecar" data-avanca="0">Restart</button>
+      <button class="bt bt-prov" id="abre-prov" data-prov="fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3.1 8.2 7.5 9.4 4.4-1.2 7.5-5 7.5-9.4V6L12 3z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg><span class="bt-prov-t"><b>Data provenance</b><small>real data as of 4 Dec 2026</small></span></button>
+    </div>
+  </header>
+
+  <main class="grade">
+    <aside class="esq" aria-label="Indicators and map layers">
+      <section class="kpis" aria-label="National indicators of the simulated sites, by pillar">
+        <div class="kpi p-agua"><span class="pilar"><svg aria-hidden="true"><use href="#pi-agua"/></svg>Water</span><span class="rot">Drawn in 30 days</span><p><b class="v" id="k-agua">326</b><i>thousand m³</i></p></div>
+        <div class="kpi p-energia"><span class="pilar"><svg aria-hidden="true"><use href="#pi-energia"/></svg>Energy</span><span class="rot">Load now</span><p><b class="v c-ciano" id="k-carga">0.94</b><i>GW</i></p><small><b class="c-ok" id="k-ren">99</b>% renewable</small></div>
+        <button class="kpi p-ambiente" id="k-pend" title="Show only the sites with issues"><span class="pilar"><svg aria-hidden="true"><use href="#pi-ambiente"/></svg>Environment</span><span class="rot">Open cases · alerts</span><p><b class="v"><span class="c-critico" id="k-proc">1</span><span class="sep">·</span><span class="c-alerta" id="k-alerta">5</span></b></p></button>
+        <div class="kpi p-comunidade"><span class="pilar"><svg aria-hidden="true"><use href="#pi-comunidade"/></svg>Community</span><span class="rot">Residents' reports</span><p><b class="v" id="k-rel">0</b></p><small id="k-rel-sem">in 30 days, all answered</small></div>
+        <p class="kpi-nota">Figures of the 21 simulated sites on the simulated date.</p>
+      </section>
+      <section class="painel camadas">
+        <h2 class="olho">Map layers</h2>
+        <label class="cam"><input type="checkbox" id="cam-sin" data-cam="sin" checked><b>Electricity subsystems</b><small>States coloured by SIN region (approximation)</small></label>
+        <label class="cam"><input type="checkbox" id="cam-rh" data-cam="rh"><b>River basin regions (ANA)</b><small>Click a region to see the water of its sites</small></label>
+        <label class="cam"><input type="checkbox" id="cam-mun" data-cam="mun"><b>Ceará municipalities (IBGE)</b><small>The pilot's scale</small></label>
+        <label class="cam"><input type="checkbox" id="cam-linhas" data-cam="linhas" checked><b>Transmission grid</b><small>ONS substations and lines; flow direction illustrative</small></label>
+        <label class="cam"><input type="checkbox" id="cam-usinas" data-cam="usinas"><b>Renewable plants</b><small>Wind, solar and large hydro (illustrative)</small></label>
+        <label class="cam"><input type="checkbox" id="cam-estresse" data-cam="estresse"><b>Water stress</b><small>Areas with contested water (illustrative)</small></label>
+        <label class="cam"><input type="checkbox" id="cam-cabos" data-cam="cabos" checked><b>Submarine cables</b><small>Fortaleza, Praia Grande and Rio (illustrative)</small></label>
+        <label class="cam"><input type="checkbox" id="cam-calor" data-cam="calor"><b>Heat around sites (satellite)</b><small>Screening, not proof</small></label>
+        <h2 class="olho sub-olho">Data centres in Brazil</h2>
+        <label class="cam"><input type="checkbox" id="cam-registro" data-cam="registro" checked disabled><b>Registered facilities<span class="st st-real">real</span></b><small>370 facilities in the open registry, counted by municipality</small></label>
+        <h2 class="olho sub-olho">Where the data comes from</h2>
+        <label class="cam"><input type="checkbox" id="cam-satelites" data-cam="satelites" checked><b>Satellites</b><small>Landsat, Sentinel-2, Sentinel-1 and CBERS-4A passes; screening only</small></label>
+        <label class="cam"><input type="checkbox" id="cam-redes" data-cam="redes" checked><b>State networks and meter</b><small>Well, noise, air, weather and meter; visible up close</small></label>
+        <label class="cam"><input type="checkbox" id="cam-inventario" data-cam="inventario" checked><b>Inventory and public log</b><small>Each day's copy, with its fingerprint</small></label>
+        <label class="cam"><input type="checkbox" id="cam-acudes" data-cam="acudes" disabled><b>Ceará reservoirs<span class="st st-real">real</span></b><small>Volume of 144 reservoirs, FUNCEME and COGERH</small></label>
+        <p class="fonte" id="fonte">Every layer and number is labelled real, simulated or illustrative. <button class="lk" data-prov="fontes">See sources, dates and processing</button></p>
+      </section>
+    </aside>
+
+    <section class="palco" id="palco" aria-label="3D map of Brazil with the simulated sites and real context layers">
+      <canvas class="fundo" id="chao" aria-hidden="true"></canvas>
+      <canvas class="fundo" id="cena" tabindex="0" role="application" aria-label="3D map of Brazil with the simulated sites. Arrow keys rotate and tilt, plus and minus zoom, Shift with arrows pans, Home returns to Brazil. The side lists carry the same data."></canvas>
+      <div id="rotulos"></div>
+      <p class="dica-3d" id="dica3d"><span class="d-mouse">Drag to rotate · scroll to zoom</span><span class="d-mouse-e">Drag to rotate · Ctrl + scroll to zoom</span><span class="d-toque">Drag sideways to rotate · pinch to zoom</span></p>
+      <div class="ctrl" role="group" aria-label="Map camera">
+        <span>
+          <button class="ic" data-mov="esq" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M3.5 4.5v4h4"/></svg></button>
+          <button class="ic" data-mov="dir" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.500 4.500v4h-4"/></svg></button>
+        </span>
+        <span>
+          <button class="ic" data-mov="cima" aria-label="View more from above" title="View more from above"><svg viewBox="0 0 24 24"><path d="M12 19V6"/><path d="M6.500 11.500 12 6l5.500 5.500"/></svg></button>
+          <button class="ic" data-mov="baixo" aria-label="View more from the side" title="View more from the side"><svg viewBox="0 0 24 24"><path d="M12 5v13"/><path d="M6.500 12.500 12 18l5.500-5.500"/></svg></button>
+        </span>
+        <span>
+          <button class="ic" data-mov="mais" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13"/></svg></button>
+          <button class="ic" data-mov="menos" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5.500 12h13"/></svg></button>
+        </span>
+        <span>
+          <button class="ic" id="giro" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="3.600"/><path d="M12 3v18"/><path d="m17.500 13.200 3 1.700-1.200 3"/></svg></button>
+          <button class="ic" id="pausa" aria-pressed="false" aria-label="Pause the animation" title="Pause the animation"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+        </span>
+      </div>
+      <p id="carregando">Loading the map outlines…</p>
+    </section>
+
+    <aside class="dir" id="dir" aria-label="Queue and details"></aside>
+  </main>
+
+  <footer class="rodape painel">
+    <span class="lema">Making the invisible visible.</span>
+    <span class="dica-uso">Click any state, ring or pin</span>
+    <span class="legenda" id="legenda"></span>
+    <span class="vistas" role="group" aria-label="Map views">
+      <button class="bt" data-vista="br">Brazil</button>
+      <button class="bt" data-vista="se">Southeast</button>
+      <button class="bt" data-vista="ne">Northeast</button>
+      <button class="bt" data-vista="ce">Ceará</button>
+      <button class="bt" data-vista="sul">South</button>
+    </span>
+  </footer>
+</div>
+<div id="dica" hidden></div>
+
+<dialog class="prov" id="prov" aria-labelledby="prov-t">
+  <div class="prov-cab">
+    <svg class="emblema" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-visor"/></svg>
+    <div><p class="olho">VISOR</p><h2 id="prov-t">Data provenance</h2></div>
+    <button class="ic" id="fecha-prov" aria-label="Close data provenance" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="prov-abas" role="tablist" aria-label="Data provenance">
+    <button role="tab" id="aba-fontes" data-aba="fontes" aria-selected="true" aria-controls="pv-fontes" autofocus>Sources and status</button>
+    <button role="tab" id="aba-paineis" data-aba="paineis" aria-selected="false" aria-controls="pv-paineis">Public panels to connect</button>
+  </div>
+  <div class="prov-corpo" id="prov-corpo">
+    <section id="pv-fontes" role="tabpanel" aria-labelledby="aba-fontes">
+      <p class="lead">VISOR labels every layer and number. Real data come from public datasets read on 4 December 2026 and do not update by themselves. The 21 monitored sites, their meters, sensors and cases are simulated: they show how the protocol would work and do not describe any real facility. The date in the header is simulated too: it moves only the pilot sites.</p>
+      <p class="leg-st"><span><span class="st st-real">real</span>public data, processed as described</span><span><span class="st st-sim">simulated</span>invented for the pilot, under the protocol's rules</span><span><span class="st st-ilu">illustrative</span>approximate positions to explain context</span></p>
+
+      <div class="pv-grupo"><h3 class="olho">Real data</h3><div class="pv-lista">
+        <article class="pv"><h4>Data centres in Brazil <span class="st st-real">real</span></h4>
+          <p>Rings on the map and the National inventory: <span class="num">370</span> facilities in <span class="num">111</span> municipalities and <span class="num">26</span> federative units.</p>
+          <dl><dt>Source</dt><dd><a href="https://www.peeringdb.com/" target="_blank" rel="noopener">PeeringDB</a>, open registry of interconnection facilities, public API (country = BR)</dd>
+            <dt>Read</dt><dd>4 Dec 2026; latest record update 24 Nov 2026</dd>
+            <dt>Terms</dt><dd>Research use allowed, bulk redistribution not: VISOR publishes only counts per municipality, never names or addresses.</dd>
+            <dt>Processing</dt><dd>City and state fields cleaned in 26 records (state inferred from postcode or city name, state written in full, spelling variants joined). Ring position is the mean of the declared coordinates, leaving out 3 that sit more than 40 km from the rest; 8 municipalities without coordinates use the town centre. Population joined from IBGE.</dd>
+            <dt>Limits</dt><dd>Self-registered and voluntary. It lists sites that host network interconnection, so many enterprise and government rooms are missing. It counts buildings, not power.</dd></dl></article>
+        <article class="pv"><h4>Official counts and grid demand <span class="st st-real">real</span></h4>
+          <p>Cited in the National inventory; not drawn on the map.</p>
+          <dl><dt>NIC.br</dt><dd><a href="https://www.cgi.br/media/docs/publicacoes/6/pt-br/20251209175312/psi-a17-n4-data_centers_no_brasil.pdf" target="_blank" rel="noopener">Panorama Setorial da Internet no. 4</a> (Nov 2025): 465 potentially private data centres plus 89 public bodies, five sources consulted May–Jun 2025.</dd>
+            <dt>Anatel</dt><dd><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-white-paper-sobre-o-papel-estrategico-dos-data-centers-no-ecossistema-digital-brasileiro/white-paper.pdf/@@download/file" target="_blank" rel="noopener">White Paper on data centres</a> (2025): 196 data centres; a national dashboard is planned.</dd>
+            <dt>EPE</dt><dd><a href="https://www.epe.gov.br/pt/imprensa/noticias/redata-epe-acelera-planejamento-da-rede-para-suportar-crescimento-recorde-de-data-centers" target="_blank" rel="noopener">Grid planning note</a>: data-centre projects in the federal connection process rose from 19.8 GW (Sep 2025) to 26.2 GW (Nov 2025).</dd>
+            <dt>ONS</dt><dd>Feb 2026: 38 data-centre access requests to the bulk grid, about 7,040 MW; 20 in São Paulo, 3,914 MW (<a href="https://agenciainfra.com/blog/ons-recebe-43-pedidos-de-acesso-a-rede-basica-maioria-de-data-centers/" target="_blank" rel="noopener">as reported</a>). Oct 2026: first competitive allocation, 228 MW in São Paulo to 3 data-centre projects; 7 projects with 451 MW of qualified demand competed (<a href="https://eixos.com.br/energia-eletrica/data-centers-levam-228-mw-na-primeira-disputa-por-acesso-a-rede-de-transmissao/" target="_blank" rel="noopener">as reported</a>).</dd></dl></article>
+        <article class="pv"><h4>Transmission grid, load and generation <span class="st st-real">real</span></h4>
+          <p><span class="num">834</span> substations and <span class="num">1,807</span> lines of 230 kV and above; monthly load per subsystem; capacity per state and source.</p>
+          <dl><dt>Source</dt><dd><a href="https://registry.opendata.aws/ons-opendata-portal/" target="_blank" rel="noopener">ONS open data</a>, licence CC-BY 4.0; files of 3 Dec 2026</dd>
+            <dt>Processing</dt><dd>Lines drawn straight between their two substations; the animated flow direction is illustrative. Load: 12-month mean, Oct 2025 to Sep 2026.</dd>
+            <dt>Limits</dt><dd>Substation names are withheld because some carry company names.</dd></dl></article>
+        <article class="pv"><h4>Ceará reservoirs <span class="st st-real">real</span></h4>
+          <p>Volume and share of capacity of <span class="num">144</span> monitored reservoirs.</p>
+          <dl><dt>Source</dt><dd><a href="https://www.hidro.ce.gov.br/" target="_blank" rel="noopener">Ceará Hydrological Portal</a> (FUNCEME and COGERH)</dd>
+            <dt>Read</dt><dd>4 Dec 2026; readings of 3 and 4 Dec 2026</dd></dl></article>
+        <article class="pv"><h4>Population <span class="st st-real">real</span></h4>
+          <p>States and the municipalities shown in cards and rings.</p>
+          <dl><dt>Source</dt><dd><a href="https://servicodados.ibge.gov.br/api/v3/agregados/4714/metadados" target="_blank" rel="noopener">IBGE, 2022 Census, table 4714</a></dd>
+            <dt>Read</dt><dd>4 Dec 2026</dd></dl></article>
+        <article class="pv"><h4>Groundwater network <span class="st st-real">real</span></h4>
+          <p>Totals only: <span class="num">508</span> monitored wells in <span class="num">269</span> municipalities.</p>
+          <dl><dt>Source</dt><dd><a href="https://rimasweb.sgb.gov.br/layout/" target="_blank" rel="noopener">RIMAS, Geological Survey of Brazil</a>; Ceará aquifers from the <a href="https://sgb.gov.br/documents/d/guest/portfolio_fortaleza" target="_blank" rel="noopener">SGB Fortaleza portfolio</a></dd>
+            <dt>Limits</dt><dd>Well positions were not extracted.</dd></dl></article>
+        <article class="pv"><h4>Map outlines <span class="st st-real">real</span></h4>
+          <p>States and Ceará municipalities (IBGE), river basin regions (ANA), simplified for the web. Electricity subsystems are grouped by state, an approximation.</p></article>
+      </div></div>
+
+      <div class="pv-grupo"><h3 class="olho">Simulated for the pilot</h3><div class="pv-lista">
+        <article class="pv"><h4>The 21 monitored sites <span class="st st-sim">simulated</span></h4>
+          <p>Names, load, water, PUE, cases, alerts and requests for new stages are invented to show the protocol. No site matches a real facility.</p></article>
+        <article class="pv"><h4>Quadrant sensors and residents' reports <span class="st st-sim">simulated</span></h4>
+          <p>Utility meter, observation well, noise, air and weather station, under licence-style limits. Wet-bulb temperature by the Stull (2011) formula.</p></article>
+        <article class="pv"><h4>Inventory and public log <span class="st st-sim">simulated</span></h4>
+          <p>Signed sub-meters, the daily copy and its fingerprint. Fingerprints are pseudo-random strings, not real hashes. The log follows the Certificate Transparency model (RFC 6962).</p></article>
+        <article class="pv"><h4>Satellite passes and readings <span class="st st-sim">simulated</span></h4>
+          <p>Readings are simulated; satellite specifications are real: Landsat 8–9 (thermal 100 m, 8 days), Sentinel-2 (10 m, 5 days), Sentinel-1 (radar, 6 days), CBERS-4A (2 m, 31 days). Heat reference: <a href="https://arxiv.org/abs/2603.20897" target="_blank" rel="noopener">Marinoni et al., 2026 preprint</a>.</p></article>
+      </div></div>
+
+      <div class="pv-grupo"><h3 class="olho">Illustrative</h3><div class="pv-lista">
+        <article class="pv"><h4>Plants, cables, water stress and heat halos <span class="st st-ilu">illustrative</span></h4>
+          <p>Approximate positions to explain why sites cluster where they do. They are not used in any calculation.</p></article>
+      </div></div>
+    </section>
+
+    <section id="pv-paineis" role="tabpanel" aria-labelledby="aba-paineis" hidden>
+      <p class="lead">Public panels VISOR can plug into, by pillar. <b>In VISOR</b> means the data already feed the map; <b>Next</b> marks a candidate source found in December 2026; <b>Benchmark</b> marks a model to follow.</p>
+      <h3 class="pil-h p-agua pilar"><svg aria-hidden="true"><use href="#pi-agua"/></svg>Water</h3>
+      <ul class="dirp">
+        <li><b>Drought Monitor</b><span class="stp stp-prox">next</span><span class="quem">ANA · monthly</span><p>Map of drought severity, by region.</p><p class="liga"><em>Would add:</em> drought level in each site's municipality next to its water use.</p><a href="https://www.gov.br/ana/pt-br/sala-de-situacao/monitor-de-secas" target="_blank" rel="noopener">Open the panel ↗</a></li>
+        <li><b>Semi-arid reservoirs</b><span class="stp stp-prox">next</span><span class="quem">ANA · situation room</span><p>Reservoir levels across the semi-arid Northeast.</p><p class="liga"><em>Would add:</em> the reservoirs layer beyond Ceará.</p><a href="https://www.gov.br/ana/pt-br/sala-de-situacao/acudes-do-semiarido" target="_blank" rel="noopener">Open the panel ↗</a></li>
+        <li><b>Water permits and river gauges</b><span class="stp stp-prox">next</span><span class="quem">ANA · open data</span><p>Withdrawal permits and hydrological series.</p><p class="liga"><em>Would add:</em> real permit limits per basin in place of simulated ceilings.</p><a href="https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos" target="_blank" rel="noopener">Open the data ↗</a></li>
+        <li><b>RIMAS groundwater network</b><span class="stp stp-em">in VISOR</span><span class="quem">SGB · daily levels</span><p>Water levels in monitored wells.</p><p class="liga"><em>Next step:</em> well positions and series near each site.</p><a href="https://rimasweb.sgb.gov.br/layout/" target="_blank" rel="noopener">Open the panel ↗</a></li>
+        <li><b>Ceará Hydrological Portal</b><span class="stp stp-em">in VISOR</span><span class="quem">FUNCEME · COGERH</span><p>Reservoir volumes, plus chlorophyll and turbidity measured by satellite.</p><a href="https://www.hidro.ce.gov.br/" target="_blank" rel="noopener">Open the portal ↗</a></li>
+      </ul>
+      <h3 class="pil-h p-energia pilar"><svg aria-hidden="true"><use href="#pi-energia"/></svg>Energy</h3>
+      <ul class="dirp">
+        <li><b>ONS open data</b><span class="stp stp-em">in VISOR</span><span class="quem">ONS · CC-BY 4.0</span><p>Grid, load and generation datasets.</p><a href="https://registry.opendata.aws/ons-opendata-portal/" target="_blank" rel="noopener">Open the data ↗</a></li>
+        <li><b>Generation-outflow margins panel</b><span class="stp stp-prox">next</span><span class="quem">ONS · every four months</span><p>Remaining capacity at bulk-grid substations to connect new generation, 2027–2031.</p><p class="liga"><em>Would add:</em> where new renewable supply can still connect near each site.</p><a href="https://www.ons.org.br/" target="_blank" rel="noopener">ONS website ↗</a></li>
+        <li><b>Access seasons for large loads (PNAST)</b><span class="stp stp-prox">next</span><span class="quem">ONS · twice a year from 2027</span><p>Requests and allocations of bulk-grid capacity.</p><p class="liga"><em>Would add:</em> the grid status of each site's expansion.</p><a href="https://www.ons.org.br/AcervoDigitalDocumentosEPublicacoes/Cronograma_TA%2001-2027.pdf" target="_blank" rel="noopener">2027 schedule ↗</a></li>
+        <li><b>Electricity market open data</b><span class="stp stp-prox">next</span><span class="quem">CCEE</span><p>Market data, including consumption and contracts.</p><p class="liga"><em>Would add:</em> a check of contracted renewable energy.</p><a href="https://www.ccee.org.br/" target="_blank" rel="noopener">CCEE website ↗</a></li>
+        <li><b>Grid emission factors</b><span class="stp stp-prox">next</span><span class="quem">MCTI · SIRENE</span><p>CO₂ per MWh of the national grid.</p><p class="liga"><em>Would add:</em> each site's emissions from metered energy.</p><a href="https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene" target="_blank" rel="noopener">SIRENE ↗</a></li>
+      </ul>
+      <h3 class="pil-h p-ambiente pilar"><svg aria-hidden="true"><use href="#pi-ambiente"/></svg>Environment</h3>
+      <ul class="dirp">
+        <li><b>MonitorAr</b><span class="stp stp-prox">next</span><span class="quem">MMA · air quality index</span><p>Official air-quality stations.</p><p class="liga"><em>Would add:</em> generator-side NO₂ compared with the nearest station.</p><a href="https://www.gov.br/pt-br/servicos/obter-dados-das-estacoes-de-monitoramento-da-qualidade-do-ar-por-meio-do-indice-de-qualidade-do-ar-iqar-por-meio-do-aplicativo-monitorar" target="_blank" rel="noopener">Open the service ↗</a></li>
+        <li><b>Weather stations</b><span class="stp stp-prox">next</span><span class="quem">INMET · hourly</span><p>Temperature and humidity from automatic stations.</p><p class="liga"><em>Would add:</em> the real wet bulb in the water and heat balance.</p><a href="https://portal.inmet.gov.br/servicos/mapa-de-estacoes-meteorologicas" target="_blank" rel="noopener">Station map ↗</a></li>
+        <li><b>TerraBrasilis</b><span class="stp stp-prox">next</span><span class="quem">INPE · PRODES and DETER</span><p>Deforestation and land-change alerts.</p><p class="liga"><em>Would add:</em> clearing near new sites.</p><a href="https://terrabrasilis.dpi.inpe.br/about/" target="_blank" rel="noopener">Open the platform ↗</a></li>
+        <li><b>Land use and cover</b><span class="stp stp-prox">next</span><span class="quem">MapBiomas · annual</span><p>Yearly land-cover maps since 1985.</p><p class="liga"><em>Would add:</em> land-cover change around each site since it opened.</p><a href="https://brasil.mapbiomas.org/en/colecoes-mapbiomas" target="_blank" rel="noopener">Collections ↗</a></li>
+        <li><b>CBERS-4A imagery</b><span class="stp stp-prox">next</span><span class="quem">INPE · free 2 m images</span><p>Brazil–China satellite imagery catalogue.</p><p class="liga"><em>Would add:</em> real images for the satellite screening.</p><a href="https://data.inpe.br/geonetwork/srv/api/records/CB4A-WPM-PCA-FUSED-1" target="_blank" rel="noopener">Catalogue record ↗</a></li>
+        <li><b>National Environmental Licensing Portal</b><span class="stp stp-prox">next</span><span class="quem">MMA · PNLA</span><p>Licences issued by state and federal agencies.</p><p class="liga"><em>Would add:</em> each site's licence status.</p><a href="https://www.gov.br/pt-br/servicos/obter-informacoes-sobre-o-licenciamento-ambiental-nos-estados-e-federal-por-meio-do-portal-nacional-do-licenciamento-ambiental" target="_blank" rel="noopener">Open the service ↗</a></li>
+      </ul>
+      <h3 class="pil-h p-comunidade pilar"><svg aria-hidden="true"><use href="#pi-comunidade"/></svg>Community</h3>
+      <ul class="dirp">
+        <li><b>Fala.BR</b><span class="stp stp-prox">next</span><span class="quem">CGU · ombudsman and access to information</span><p>Complaints and information requests to public bodies.</p><p class="liga"><em>Would add:</em> complaints about sites, by municipality.</p><a href="https://www.gov.br/acessoainformacao/pt-br/falabr/visao-geral" target="_blank" rel="noopener">Open Fala.BR ↗</a></li>
+        <li><b>Map of environmental injustice and health conflicts</b><span class="stp stp-prox">next</span><span class="quem">Fiocruz · ENSP</span><p>Documented territorial conflicts across Brazil.</p><p class="liga"><em>Would add:</em> a flag when a site sits in a territory with recorded conflicts.</p><a href="https://www.arca.fiocruz.br/handle/icict/42087" target="_blank" rel="noopener">About the map (Fiocruz book) ↗</a></li>
+        <li><b>2022 Census</b><span class="stp stp-em">in VISOR</span><span class="quem">IBGE</span><p>Population of states and municipalities.</p><a href="https://servicodados.ibge.gov.br/api/v3/agregados/4714/metadados" target="_blank" rel="noopener">Open the table ↗</a></li>
+      </ul>
+      <h3 class="pil-h olho">Data-centre registries</h3>
+      <ul class="dirp">
+        <li><b>Open registry of interconnection facilities</b><span class="stp stp-em">in VISOR</span><span class="quem">PeeringDB · counts only</span><p>Self-registered facilities that host network interconnection.</p><a href="https://www.peeringdb.com/" target="_blank" rel="noopener">Open the registry ↗</a></li>
+        <li><b>Data-centre mapping</b><span class="stp stp-prox">next</span><span class="quem">NIC.br · Cetic.br</span><p>Combines five sources; the authors plan a dynamic, georeferenced registry.</p><a href="https://www.cgi.br/media/docs/publicacoes/6/pt-br/20251209175312/psi-a17-n4-data_centers_no_brasil.pdf" target="_blank" rel="noopener">Read the study ↗</a></li>
+        <li><b>National data-centre dashboard</b><span class="stp stp-prox">next</span><span class="quem">Anatel · planned</span><p>Announced in Anatel's White Paper to catalogue and monitor data centres.</p><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-white-paper-sobre-o-papel-estrategico-dos-data-centers-no-ecossistema-digital-brasileiro/white-paper.pdf/@@download/file" target="_blank" rel="noopener">Read the White Paper ↗</a></li>
+      </ul>
+      <h3 class="pil-h olho">International benchmarks</h3>
+      <ul class="dirp">
+        <li><b>Energy and AI Observatory</b><span class="stp stp-ref">benchmark</span><span class="quem">IEA</span><p>Data-centre electricity use and AI energy data, by region.</p><a href="https://www.iea.org/news/as-energy-and-ai-links-grow-new-iea-observatory-provides-latest-data-and-analysis" target="_blank" rel="noopener">About the observatory ↗</a></li>
+        <li><b>Data-centre reporting scheme</b><span class="stp stp-ref">benchmark</span><span class="quem">European Commission · Energy Efficiency Directive</span><p>Sites of 500 kW of IT power or more report energy, water, renewables and efficiency indicators to an EU database.</p><a href="https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en" target="_blank" rel="noopener">Open the page ↗</a></li>
+        <li><b>Data centres' metered electricity</b><span class="stp stp-ref">benchmark</span><span class="quem">Ireland · Central Statistics Office</span><p>Official statistics built from meter readings, not declarations.</p><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/" target="_blank" rel="noopener">Latest release ↗</a></li>
+      </ul>
+    </section>
+  </div>
+</dialog>
