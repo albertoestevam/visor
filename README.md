@@ -14,9 +14,11 @@ Every layer and number in the panel carries one of three labels. The same labels
 
 | Label | What it covers |
 |---|---|
-| **Real** | Public data read on 3–4 December 2026: 370 data-centre facilities counted by municipality, the transmission grid, monthly load and generation capacity, 144 reservoirs in Ceará, 2022 Census population, groundwater network totals and map outlines. They do not update by themselves. |
+| **Real** | Public data read on 7 December 2026: 370 data-centre facilities counted by municipality, the transmission grid, monthly load and generation capacity, 144 reservoirs in Ceará, 2022 Census population, groundwater network totals and map outlines; and public facts on cases under public scrutiny (Belém, Pernambuco), without company names. They do not update by themselves. |
 | **Simulated** | The 21 monitored sites and everything about them: load, water, sensors, residents' reports, cases, satellite readings, the public log and the date in the header. They show how the protocol would work. **No simulated site matches a real facility.** |
 | **Illustrative** | Renewable plants, submarine cables, water-stress areas and heat halos: approximate positions that explain context. They enter no calculation. |
+
+The calendar *From pilot to scale*, in the National inventory, is marked **proposal**: it is what the policy asks for, not data. The panel shows no forecasts.
 
 ## What you can do in the panel
 
@@ -24,7 +26,8 @@ Every layer and number in the panel carries one of three labels. The same labels
 - Move the simulated date (+7 days, +30, Restart) and watch alerts turn into cases or close.
 - Open a site card: the three balances, the legal ladder, sub-meters, sensors outside the fence, satellite screening and the public log of daily fingerprints.
 - Turn map layers on and off, click any state, ring or pin, and zoom in to see the sensors around a site.
-- Open the **National inventory** (real data) and the **Data provenance** dialog. The addresses `#provenance` and `#panels` open the dialog directly.
+- Open the **National inventory**: real counts, connection requests set apart from what is measured, cases under public scrutiny and the proposed calendar from pilot to scale.
+- The **Data provenance** dialog lists every source. The addresses `#provenance` and `#panels` open the dialog directly.
 
 ## Run it locally
 
@@ -79,4 +82,4 @@ The data keep the terms of their sources, listed in [DATA.md](DATA.md). No open-
 
 ---
 
-**Em português.** O VISOR é o painel de monitoramento da proposta *Direito de Crescer*: uma sala de controle em 3D para a fiscalização pública de data centers no Brasil, em quatro pilares (água, energia, meio ambiente e comunidade). Os 21 data centers monitorados são simulados e não correspondem a nenhuma instalação real; as camadas marcadas como reais usam dados públicos lidos em 3 e 4 de dezembro de 2026. A procedência de cada dado está no botão *Data provenance* do painel e em [DATA.md](DATA.md).
+**Em português.** O VISOR é o painel de monitoramento da proposta *Direito de Crescer*: uma sala de controle em 3D para a fiscalização pública de data centers no Brasil, em quatro pilares (água, energia, meio ambiente e comunidade). Os 21 data centers monitorados são simulados e não correspondem a nenhuma instalação real; as camadas marcadas como reais usam dados públicos lidos em 7 de dezembro de 2026, e a data simulada do painel começa nesse mesmo dia. A procedência de cada dado está no botão *Data provenance* do painel e em [DATA.md](DATA.md).

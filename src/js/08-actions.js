@@ -1,7 +1,7 @@
 /* ================= dicas ao passar o mouse ================= */
 const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
 function textoDica(a) {
-  const k = a.k, id = a.id; if (k === 'regmun' && INV) return dicaInventario(id);
+  const k = a.k, id = a.id; if (k === 'regmun' && INV) return dicaInventario(id); if (k === 'caso') return dicaCaso(id);
   const extra = dicaExtra(a); if (extra) return extra;
   if (k === 'uf') {
     const e = estados.find(x => x.uf === id), L = DCS.filter(d => d.uf === id);
@@ -143,6 +143,7 @@ $('#dir').addEventListener('click', ev => {
   else if (b.dataset.rh) { limpaLugar(); est.rh = b.dataset.rh; if (!est.cam.rh) { est.cam.rh = true; $('#cam-rh').checked = true; } tudo(); }
   else if (b.dataset.inv) { limpaLugar(); est.sel = null; est.info = { k: 'inv', id: 0 }; tudo(); }
   else if (b.dataset.regmun) { limpaLugar(); est.sel = null; est.info = { k: 'regmun', id: +b.dataset.regmun }; tudo(); }
+  else if (b.dataset.caso) { limpaLugar(); est.sel = null; est.info = { k: 'caso', id: +b.dataset.caso }; tudo(); }
   else if (b.dataset.uf) { limpaLugar(); est.sel = null; est.uf = b.dataset.uf; tudo(); }
   else if (b.dataset.mostraInv) { if (!est.cam.registro) { est.cam.registro = true; $('#cam-registro').checked = true; } irPara('br'); tudo(); if (faixaEstreita.matches) rola(palco, 'center'); }
   else if (b.dataset.prov) abreProv(b.dataset.prov);
@@ -151,7 +152,7 @@ $('#dir').addEventListener('click', ev => {
 $$('[data-papel]').forEach(b => b.addEventListener('click', () => { est.papel = b.dataset.papel; est.sel = null; $$('[data-papel]').forEach(x => x.setAttribute('aria-selected', x === b)); tudo(); }));
 $$('[data-avanca]').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.avanca; est.t = n ? est.t + n : 0; tudo(); }));
 $$('[data-vista]').forEach(b => b.addEventListener('click', () => irPara(b.dataset.vista)));
-const ITEM_DA_CAMADA = { usinas: ['usina'], cabos: ['cabo'], linhas: ['linha', 'sub'], satelites: ['sat'], inventario: ['registro'], acudes: ['acude'], registro: ['regmun'] };
+const ITEM_DA_CAMADA = { usinas: ['usina'], cabos: ['cabo'], linhas: ['linha', 'sub'], satelites: ['sat'], inventario: ['registro'], acudes: ['acude'], registro: ['regmun'], casos: ['caso'] };
 $$('[data-cam]').forEach(c => c.addEventListener('change', () => {
   const k = c.dataset.cam; est.cam[k] = c.checked;
   if (k === 'mun' || k === 'acudes') { if (c.checked) irPara('ce'); else if (k === 'mun') est.mun = null; }
@@ -207,4 +208,4 @@ window.monitor = { est, assenta, dcs: DCS,
   rede: () => REDE && { sitios: REDE.sitios.length, linhas: REDE.linhas.length },
   meioLinha: i => { const l = REDE.linhas[i], a = REDE.sitios[l.a], b = REDE.sitios[l.b]; return [(a.lon + b.lon) / 2, (a.lat + b.lat) / 2, l.kv, l.cls]; },
   sitio: i => REDE.sitios[i], acude: i => ACUDES[i], contexto: () => CTX, sensores: () => sensores.map(s => [s.dc, s.tipo, Math.round(s.sx), Math.round(s.sy)]),
-  registro: () => [REG.sx, REG.sy, REG.vis], inventario: () => INV && { total: INV.total, municipios: INV.muns.length, ufs: INV.ufs_n }, regmun: i => INV.muns[i], leituras: () => leituras.map(l => l.sat.id + ':' + l.dc.id + ':' + l.txt) };
+  registro: () => [REG.sx, REG.sy, REG.vis], inventario: () => INV && { total: INV.total, municipios: INV.muns.length, ufs: INV.ufs_n }, regmun: i => INV.muns[i], casos: () => CASOS.map(k => [k.lon, k.lat, k.nome]), leituras: () => leituras.map(l => l.sat.id + ':' + l.dc.id + ':' + l.txt) };

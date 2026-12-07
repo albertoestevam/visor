@@ -19,7 +19,7 @@ const OBRAS = [
   { dc: 'eusebio', de: 48, ate: 118, licenciada: true, txt: 'works for the new stage, already licensed' },
   { dc: 'tambore', de: 20, ate: 74, licenciada: true, txt: 'works for the new stage, already licensed' },
   { dc: 'rioporto', de: 48, ate: 109, licenciada: true, txt: 'works for the new stage, already licensed' },
-  { dc: 'pecem1', de: 56, ate: 139, licenciada: true, txt: 'works for the new stage, conditional on reused water' }
+  { dc: 'itaitinga', de: 56, ate: 139, licenciada: true, txt: 'works for the new stage, conditional on reused water' }
 ];
 const EQUIP_EXTRA = { osasco: { de: -120, unidades: 30 } };   // resfriadores instalados além da potência licenciada
 

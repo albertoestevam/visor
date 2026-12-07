@@ -243,6 +243,24 @@ button.kpi:hover { border-color: var(--linha-2); }
 .ind.fora b { color: var(--alerta); }
 .origem { font: 500 10.5px var(--f-dado); letter-spacing: .04em; border: 1px solid var(--linha-2); border-radius: 5px; padding: 0 5px; color: var(--mudo); margin-left: 6px; white-space: nowrap; font-style: normal; }
 .origem.o-real { color: #06233d; background: var(--real); border-color: var(--real); font-weight: 600; }
+.origem.o-prop { color: var(--fg-2); border-style: dotted; }
+/* Brasil adiante: pedido, previsão e medição em caixas separadas, nunca somadas */
+.funil { display: grid; gap: 6px; margin-top: 8px; }
+.funil > li { border: 1px solid var(--linha); border-radius: 10px; padding: 6px 10px 5px; background: var(--painel-2); }
+.f-et { display: block; font: 600 11px var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--mudo); margin: 2px 0; }
+.f-et .origem { letter-spacing: .04em; text-transform: none; }
+.crono { display: grid; margin: 6px 0 4px; }
+.crono li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 2px 10px; padding: 6px 0; border-top: 1px solid var(--linha); font-size: 12.5px; line-height: 1.4; color: var(--fg-2); }
+.crono li:first-child { border-top: 0; }
+.crono b { font: 600 12px/1.4 var(--f-dado); color: var(--fg); }
+.crono em { display: block; font: 600 11px/1.4 var(--f-titulo); font-style: normal; letter-spacing: .04em; color: var(--acento); }
+.fatos { display: grid; gap: 6px; margin: 8px 0 4px; padding-left: 16px; list-style: disc outside; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); }
+.fatos li::marker { color: var(--mudo); }
+.casos-l { display: grid; gap: 1px; }
+.casos-l button { display: grid; width: 100%; padding: 6px; border-radius: 8px; text-align: left; }
+.casos-l button:hover { background: #0f2340; }
+.casos-l span { font: 600 13px var(--f-titulo); color: var(--fg); }
+.casos-l small { font-size: 11.5px; color: var(--mudo); }
 .escada { display: grid; gap: 3px; margin-top: 8px; }
 .escada li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; border: 1px solid var(--linha); border-radius: 8px; padding: 4px 8px; font-size: 12.5px; line-height: 1.3; color: var(--mudo); }
 .escada li b { font: 700 12px/1.35 var(--f-dado); }
@@ -265,6 +283,8 @@ button.kpi:hover { border-color: var(--linha-2); }
 .legenda .st-txt { font-size: 12px; }
 .leg-real { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-2); white-space: nowrap; }
 .leg-real::before { content: ""; width: 11px; height: 7px; border-radius: 50%; border: 1.5px solid var(--real); background: #e8f1ff26; }
+.leg-caso { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--fg-2); white-space: nowrap; }
+.leg-caso::before { content: ""; width: 7px; height: 7px; transform: rotate(45deg); background: var(--comunidade); border: 1.5px solid #fff; }
 .vistas { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
 /* provenance */
 .prov { width: min(980px, calc(100vw - 32px)); max-height: calc(100vh - 40px); padding: 0; border: 1px solid var(--linha-2); border-radius: 18px; background: var(--painel); color: var(--fg); overflow: hidden; }
@@ -402,11 +422,11 @@ button.kpi:hover { border-color: var(--linha-2); }
       </div>
     </div>
     <div class="relogio">
-      <span class="data-sim" title="The pilot's simulated day. It moves only the 21 simulated sites; the real data stay as read on 4 Dec 2026."><span class="olho">Simulated date</span><output id="relogio">15 MAR 2027</output></span>
+      <span class="data-sim" title="The pilot's simulated clock. It starts on 7 Dec 2026, the day the real data were read, and moves only the 21 simulated sites."><span class="olho">Simulated date</span><output id="relogio">07 DEC 2026</output></span>
       <button class="bt" id="mais7" data-avanca="7">+7 days</button>
       <button class="bt" id="mais30" data-avanca="30">+30</button>
       <button class="bt" id="recomecar" data-avanca="0">Restart</button>
-      <button class="bt bt-prov" id="abre-prov" data-prov="fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3.1 8.2 7.5 9.4 4.4-1.2 7.5-5 7.5-9.4V6L12 3z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg><span class="bt-prov-t"><b>Data provenance</b><small>real data as of 4 Dec 2026</small></span></button>
+      <button class="bt bt-prov" id="abre-prov" data-prov="fontes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3.1 8.2 7.5 9.4 4.4-1.2 7.5-5 7.5-9.4V6L12 3z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg><span class="bt-prov-t"><b>Data provenance</b><small>real data as of 7 Dec 2026</small></span></button>
     </div>
   </header>
 
@@ -431,6 +451,7 @@ button.kpi:hover { border-color: var(--linha-2); }
         <label class="cam"><input type="checkbox" id="cam-calor" data-cam="calor"><b>Heat around sites (satellite)</b><small>Screening, not proof</small></label>
         <h2 class="olho sub-olho">Data centres in Brazil</h2>
         <label class="cam"><input type="checkbox" id="cam-registro" data-cam="registro" checked disabled><b>Registered facilities<span class="st st-real">real</span></b><small>370 facilities in the open registry, counted by municipality</small></label>
+        <label class="cam"><input type="checkbox" id="cam-casos" data-cam="casos" checked><b>Cases under public scrutiny<span class="st st-real">real</span></b><small>Announced projects questioned in public; facts only, no company names</small></label>
         <h2 class="olho sub-olho">Where the data comes from</h2>
         <label class="cam"><input type="checkbox" id="cam-satelites" data-cam="satelites" checked><b>Satellites</b><small>Landsat, Sentinel-2, Sentinel-1 and CBERS-4A passes; screening only</small></label>
         <label class="cam"><input type="checkbox" id="cam-redes" data-cam="redes" checked><b>State networks and meter</b><small>Well, noise, air, weather and meter; visible up close</small></label>
@@ -496,14 +517,14 @@ button.kpi:hover { border-color: var(--linha-2); }
   </div>
   <div class="prov-corpo" id="prov-corpo">
     <section id="pv-fontes" role="tabpanel" aria-labelledby="aba-fontes">
-      <p class="lead">VISOR labels every layer and number. Real data come from public datasets read on 4 December 2026 and do not update by themselves. The 21 monitored sites, their meters, sensors and cases are simulated: they show how the protocol would work and do not describe any real facility. The date in the header is simulated too: it moves only the pilot sites.</p>
+      <p class="lead">VISOR labels every layer and number. Real data come from public datasets read on 7 December 2026 and do not update by themselves. The 21 monitored sites, their meters, sensors and cases are simulated: they show how the protocol would work and do not describe any real facility. The date in the header is simulated too: it starts on the day the real data were read and moves only the pilot sites.</p>
       <p class="leg-st"><span><span class="st st-real">real</span>public data, processed as described</span><span><span class="st st-sim">simulated</span>invented for the pilot, under the protocol's rules</span><span><span class="st st-ilu">illustrative</span>approximate positions to explain context</span></p>
 
       <div class="pv-grupo"><h3 class="olho">Real data</h3><div class="pv-lista">
         <article class="pv"><h4>Data centres in Brazil <span class="st st-real">real</span></h4>
           <p>Rings on the map and the National inventory: <span class="num">370</span> facilities in <span class="num">111</span> municipalities and <span class="num">26</span> federative units.</p>
           <dl><dt>Source</dt><dd><a href="https://www.peeringdb.com/" target="_blank" rel="noopener">PeeringDB</a>, open registry of interconnection facilities, public API (country = BR)</dd>
-            <dt>Read</dt><dd>4 Dec 2026; latest record update 24 Nov 2026</dd>
+            <dt>Read</dt><dd>7 Dec 2026; latest record update 4 Dec 2026</dd>
             <dt>Terms</dt><dd>Research use allowed, bulk redistribution not: VISOR publishes only counts per municipality, never names or addresses.</dd>
             <dt>Processing</dt><dd>City and state fields cleaned in 26 records (state inferred from postcode or city name, state written in full, spelling variants joined). Ring position is the mean of the declared coordinates, leaving out 3 that sit more than 40 km from the rest; 8 municipalities without coordinates use the town centre. Population joined from IBGE.</dd>
             <dt>Limits</dt><dd>Self-registered and voluntary. It lists sites that host network interconnection, so many enterprise and government rooms are missing. It counts buildings, not power.</dd></dl></article>
@@ -513,30 +534,41 @@ button.kpi:hover { border-color: var(--linha-2); }
             <dt>Anatel</dt><dd><a href="https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-white-paper-sobre-o-papel-estrategico-dos-data-centers-no-ecossistema-digital-brasileiro/white-paper.pdf/@@download/file" target="_blank" rel="noopener">White Paper on data centres</a> (2025): 196 data centres; a national dashboard is planned.</dd>
             <dt>EPE</dt><dd><a href="https://www.epe.gov.br/pt/imprensa/noticias/redata-epe-acelera-planejamento-da-rede-para-suportar-crescimento-recorde-de-data-centers" target="_blank" rel="noopener">Grid planning note</a>: data-centre projects in the federal connection process rose from 19.8 GW (Sep 2025) to 26.2 GW (Nov 2025).</dd>
             <dt>ONS</dt><dd>Feb 2026: 38 data-centre access requests to the bulk grid, about 7,040 MW; 20 in São Paulo, 3,914 MW (<a href="https://agenciainfra.com/blog/ons-recebe-43-pedidos-de-acesso-a-rede-basica-maioria-de-data-centers/" target="_blank" rel="noopener">as reported</a>). Oct 2026: first competitive allocation, 228 MW in São Paulo to 3 data-centre projects; 7 projects with 451 MW of qualified demand competed (<a href="https://eixos.com.br/energia-eletrica/data-centers-levam-228-mw-na-primeira-disputa-por-acesso-a-rede-de-transmissao/" target="_blank" rel="noopener">as reported</a>).</dd></dl></article>
+        <article class="pv"><h4>Cases under public scrutiny <span class="st st-real">real</span></h4>
+          <p>The diamond in Belém and the Pernambuco state card. Facts from public acts and the press; no company or project names.</p>
+          <dl><dt>Belém</dt><dd><a href="https://estadodoparaonline.com/mppa-abre-inquerito-para-apurar-possiveis-impactos-de-data-center-em-belem/" target="_blank" rel="noopener">Civil inquiry by the Pará State Prosecutor's Office</a> (reported 17 Aug 2026): announced capacity, planned completion and the communities in view. <a href="https://www.youtube.com/watch?v=d4dJe7QEvQw" target="_blank" rel="noopener">TV report</a> (2026): the prosecutor on the licensing requests.</dd>
+            <dt>Pernambuco</dt><dd><a href="https://marcozero.org/empresa-desiste-de-instalar-o-primeiro-data-center-de-grande-escala-de-pernambuco/" target="_blank" rel="noopener">Licence and public hearing</a> (14 Nov 2026); <a href="https://jamildo.com/economia/pernambuco-lanca-estudo-para-avaliar-capacidade-digital-e-atracao-de-empresas-de-data-centers-no-estado.html" target="_blank" rel="noopener">state study</a> (12 Oct 2026); <a href="https://www.diariodepernambuco.com.br/vida-urbana/2026/11/11728677-pernambuco-tem-29-reservatorios-em-situacao-de-colapso-aponta-monitoramento-da-apac.html" target="_blank" rel="noopener">reservoirs</a> (water agency bulletin, data to 6 Nov 2026).</dd>
+            <dt>Limits</dt><dd>A case shows public facts at a date, not a judgement on the project. The Belém position is approximate.</dd></dl></article>
         <article class="pv"><h4>Transmission grid, load and generation <span class="st st-real">real</span></h4>
-          <p><span class="num">834</span> substations and <span class="num">1,807</span> lines of 230 kV and above; monthly load per subsystem; capacity per state and source.</p>
-          <dl><dt>Source</dt><dd><a href="https://registry.opendata.aws/ons-opendata-portal/" target="_blank" rel="noopener">ONS open data</a>, licence CC-BY 4.0; files of 3 Dec 2026</dd>
-            <dt>Processing</dt><dd>Lines drawn straight between their two substations; the animated flow direction is illustrative. Load: 12-month mean, Oct 2025 to Sep 2026.</dd>
+          <p><span class="num">833</span> substations and <span class="num">1,800</span> lines of 230 kV and above; monthly load per subsystem; capacity per state and source.</p>
+          <dl><dt>Source</dt><dd><a href="https://registry.opendata.aws/ons-opendata-portal/" target="_blank" rel="noopener">ONS open data</a>, licence CC-BY 4.0; files read on 7 Dec 2026</dd>
+            <dt>Processing</dt><dd>Each line is joined to its two substations by bus number and drawn straight; lines with no bus number at one end are left out. The animated flow direction is illustrative. Load: 12-month mean, Oct 2025 to Sep 2026, the latest month published.</dd>
             <dt>Limits</dt><dd>Substation names are withheld because some carry company names.</dd></dl></article>
         <article class="pv"><h4>Ceará reservoirs <span class="st st-real">real</span></h4>
           <p>Volume and share of capacity of <span class="num">144</span> monitored reservoirs.</p>
           <dl><dt>Source</dt><dd><a href="https://www.hidro.ce.gov.br/" target="_blank" rel="noopener">Ceará Hydrological Portal</a> (FUNCEME and COGERH)</dd>
-            <dt>Read</dt><dd>4 Dec 2026; readings of 3 and 4 Dec 2026</dd></dl></article>
+            <dt>Read</dt><dd>7 Dec 2026; latest readings, 129 of them dated 4 Dec 2026</dd></dl></article>
         <article class="pv"><h4>Population <span class="st st-real">real</span></h4>
           <p>States and the municipalities shown in cards and rings.</p>
           <dl><dt>Source</dt><dd><a href="https://servicodados.ibge.gov.br/api/v3/agregados/4714/metadados" target="_blank" rel="noopener">IBGE, 2022 Census, table 4714</a></dd>
-            <dt>Read</dt><dd>4 Dec 2026</dd></dl></article>
+            <dt>Read</dt><dd>4 Dec 2026; checked on 7 Dec 2026, no change</dd></dl></article>
         <article class="pv"><h4>Groundwater network <span class="st st-real">real</span></h4>
           <p>Totals only: <span class="num">508</span> monitored wells in <span class="num">269</span> municipalities.</p>
           <dl><dt>Source</dt><dd><a href="https://rimasweb.sgb.gov.br/layout/" target="_blank" rel="noopener">RIMAS, Geological Survey of Brazil</a>; Ceará aquifers from the <a href="https://sgb.gov.br/documents/d/guest/portfolio_fortaleza" target="_blank" rel="noopener">SGB Fortaleza portfolio</a></dd>
+            <dt>Read</dt><dd>7 Dec 2026</dd>
             <dt>Limits</dt><dd>Well positions were not extracted.</dd></dl></article>
         <article class="pv"><h4>Map outlines <span class="st st-real">real</span></h4>
           <p>States and Ceará municipalities (IBGE), river basin regions (ANA), simplified for the web. Electricity subsystems are grouped by state, an approximation.</p></article>
       </div></div>
 
+      <div class="pv-grupo"><h3 class="olho">Proposal</h3><div class="pv-lista">
+        <article class="pv"><h4>From pilot to scale <span class="st st-ilu">proposal</span></h4>
+          <p>The calendar in the National inventory is what the Right to Grow proposal asks for, not data: decree in Ceará by April 2027, a consultative 2027 with a shadow test at one campus, binding from 2028 with Pernambuco as the second state, other states in 2029–2030 and federal criteria from 2031 if the tests pass. Costs are the team's estimate at 2026 prices.</p></article>
+      </div></div>
+
       <div class="pv-grupo"><h3 class="olho">Simulated for the pilot</h3><div class="pv-lista">
         <article class="pv"><h4>The 21 monitored sites <span class="st st-sim">simulated</span></h4>
-          <p>Names, load, water, PUE, cases, alerts and requests for new stages are invented to show the protocol. No site matches a real facility.</p></article>
+          <p>Names, load, water, PUE, cases, alerts and requests for new stages are invented to show the protocol. No site matches a real facility. Sites have neutral names and sit away from the projects in public cases.</p></article>
         <article class="pv"><h4>Quadrant sensors and residents' reports <span class="st st-sim">simulated</span></h4>
           <p>Utility meter, observation well, noise, air and weather station, under licence-style limits. Wet-bulb temperature by the Stull (2011) formula.</p></article>
         <article class="pv"><h4>Inventory and public log <span class="st st-sim">simulated</span></h4>
@@ -633,8 +665,8 @@ const RHS = {
 };
 // id, nome, município, UF, lon, lat, carga MW, capacidade contratada MW, PUE, % renovável, água em 30 dias (m³), limite da outorga (m³), habilitado no REDATA, fonte da água, região hidrográfica
 const DCS = [
-  ['pecem1', 'DC Pecém I', 'Caucaia', 'CE', -38.78, -3.63, 84, 120, 1.26, 100, 2150, 2400, 1, 'reuse and well', 'E'],
-  ['pecem2', 'DC Pecém II', 'São Gonçalo do Amarante', 'CE', -38.93, -3.60, 30, 45, 1.24, 100, 640, 900, 1, 'reuse', 'E'],
+  ['itaitinga', 'DC Itaitinga', 'Itaitinga', 'CE', -38.53, -3.97, 84, 120, 1.26, 100, 2150, 2400, 1, 'reuse and well', 'E'],
+  ['saogoncalo', 'DC São Gonçalo', 'São Gonçalo do Amarante', 'CE', -38.93, -3.60, 30, 45, 1.24, 100, 640, 900, 1, 'reuse', 'E'],
   ['fortcabo', 'DC Fortaleza Cabo', 'Fortaleza', 'CE', -38.46, -3.75, 62, 70, 1.48, 100, 24500, 27000, 0, 'public supply', 'E'],
   ['maracanau', 'DC Maracanaú', 'Maracanaú', 'CE', -38.63, -3.87, 28, 40, 1.31, 100, 905, 1000, 1, 'well', 'E'],
   ['eusebio', 'DC Eusébio', 'Eusébio', 'CE', -38.45, -3.89, 12, 16, 1.52, 100, 3615, 4200, 0, 'public supply', 'E'],
@@ -652,7 +684,7 @@ const DCS = [
   ['guaiba', 'DC Guaíba', 'Guaíba', 'RS', -51.32, -30.11, 40, 60, 1.22, 100, 930, 1200, 1, 'reuse', 'I'],
   ['curitiba', 'DC Curitiba', 'Curitiba', 'PR', -49.27, -25.43, 25, 32, 1.40, 100, 9800, 12000, 0, 'public supply', 'L'],
   ['joinville', 'DC Joinville', 'Joinville', 'SC', -48.85, -26.30, 15, 20, 1.45, 100, 5600, 7000, 0, 'public supply', 'I'],
-  ['belem', 'DC Belém', 'Belém', 'PA', -48.47, -1.40, 10, 16, 1.35, 90, 240, 320, 1, 'reuse', 'B'],
+  ['para', 'DC Pará', 'Belém', 'PA', -48.45, -1.44, 10, 16, 1.35, 90, 240, 320, 1, 'reuse', 'B'],
   ['manaus', 'DC Manaus', 'Manaus', 'AM', -60.02, -3.08, 8, 12, 1.60, 80, 2200, 3000, 0, 'well', 'A']
 ].map(a => ({ id: a[0], nome: a[1], mun: a[2], uf: a[3], lon: a[4], lat: a[5], mw: a[6], cap: a[7], pue: a[8], ren: a[9], agua: a[10], out: a[11], redata: !!a[12], fonte: a[13], rh: a[14], sub: SUB_DE[a[3]], fase: frac(a[0]) * 6.28 }));
 const DC = {}; DCS.forEach(d => { DC[d.id] = d; });
@@ -702,7 +734,7 @@ const TIPOS = {
 };
 // ini: dia em que o alerta abre; corr: dia em que a empresa corrige dentro do prazo; fim: dia em que regulariza depois de o processo abrir
 const ROTEIRO = [
-  { dc: 'pecem1', tp: 'ger', ini: -41, fim: 34, det: '46 h of generator use in 30 days; grid outages and declared tests add up to 9 h.' },
+  { dc: 'itaitinga', tp: 'ger', ini: -41, fim: 34, det: '46 h of generator use in 30 days; grid outages and declared tests add up to 9 h.' },
   { dc: 'hortolandia', tp: 'capt', ini: -12, corr: 10, det: '58.0 thousand m³ in 30 days; the water permit allows 56.0 thousand m³.' },
   { dc: 'rioporto', tp: 'semagua', ini: -6, fim: 21, det: 'Withdrawal telemetry stopped arriving; without the data, the water and heat balance cannot be checked.' },
   { dc: 'fortcabo', tp: 'sub', ini: -20, corr: 6, det: 'A 4.1% gap between the sum of the sub-meters and the utility meter.' },
@@ -710,7 +742,7 @@ const ROTEIRO = [
   { dc: 'guaiba', tp: 'horim', ini: -2, corr: 5, det: 'The hour meter shows 14 h of generator use; the utility recorded 3 h of outages.' },
   { dc: 'campinas', tp: 'ruido', ini: 12, corr: 31, det: '52 dB(A) at night at the site boundary; the licence sets 50 dB(A).' },
   { dc: 'tambore', tp: 'recl', ini: 26, corr: 38, det: 'Seven residents\' reports unanswered for more than ten days.' },
-  { dc: 'pecem2', tp: 'semagua', ini: 41, corr: 47, det: 'Withdrawal telemetry stopped arriving.' },
+  { dc: 'saogoncalo', tp: 'semagua', ini: 41, corr: 47, det: 'Withdrawal telemetry stopped arriving.' },
   { dc: 'curitiba', tp: 'capt', ini: 55, fim: 112, det: 'Withdrawal 6% above the permit limit over 30 days.' },
   { dc: 'jundiai', tp: 'entrega', ini: 63, corr: 80, det: 'Report on supply to the domestic market filed late.' },
   { dc: 'osasco', tp: 'sub', ini: 78, corr: 90, det: 'A 3.2% gap between the sum of the sub-meters and the utility meter.' },
@@ -747,7 +779,7 @@ function fase(o, t) {
 // pedidos de nova fase: dupla capacidade (série verde da empresa + folga pública)
 const PEDIDOS = [
   { dc: 'tambore', mw: 40, em: -14, dec: [[16, 'approve', 'Green series for 12 months and headroom in the grid and the basin.']], opera: 75 },
-  { dc: 'pecem1', mw: 60, em: -20, dec: [[-18, 'defer', 'Series not green: there is an open case.'], [52, 'approve with conditions', 'Series back to green; new stage conditional on reused water.']], opera: 140 },
+  { dc: 'itaitinga', mw: 60, em: -20, dec: [[-18, 'defer', 'Series not green: there is an open case.'], [52, 'approve with conditions', 'Series back to green; new stage conditional on reused water.']], opera: 140 },
   { dc: 'rioporto', mw: 25, em: 2, dec: [[4, 'defer', 'Grey Rule: water data are missing; without proof, no stage is released.'], [44, 'approve', 'Complete data and a green series.']], opera: 110 },
   { dc: 'eusebio', mw: 10, em: 30, dec: [[48, 'approve reduced', 'Green series, but basin headroom cannot take the 10 MW; a 6 MW stage was approved.']], opera: 120, final: 6 },
   { dc: 'maracanau', mw: 15, em: 40, dec: [[58, 'deny', 'Open case and no basin headroom for the new stage.']] }
@@ -763,8 +795,8 @@ function pedidoEm(p, t) {
 /* ================= estado e relógio ================= */
 // uf, mun e rh: lugar aberto no cartão da direita; sel: data center com a ficha aberta; info: usina, cabo ou linha clicada
 const est = { t: 0, papel: 'amb', filtro: { amb: 'todos', rec: 'hab', pub: 'todos' }, uf: null, mun: null, rh: null, sel: null, info: null, vista: 'br',
-  cam: { sin: true, rh: false, mun: false, linhas: true, usinas: false, estresse: false, cabos: true, calor: false, satelites: true, redes: true, inventario: true, acudes: false, registro: true }, giro: false, pausa: false };
-const DIA0 = Date.UTC(2027, 2, 15), MES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], MES_C = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  cam: { sin: true, rh: false, mun: false, linhas: true, usinas: false, estresse: false, cabos: true, calor: false, satelites: true, redes: true, inventario: true, acudes: false, registro: true, casos: true }, giro: false, pausa: false };
+const DIA0 = Date.UTC(2026, 11, 7), MES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], MES_C = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dataDe = t => new Date(DIA0 + t * 864e5);
 const fData = t => { const d = dataDe(t); return String(d.getUTCDate()).padStart(2, '0') + ' ' + MES[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 const fDia = t => { const d = dataDe(t); return d.getUTCDate() + ' ' + MES_C[d.getUTCMonth()] + (d.getUTCFullYear() !== dataDe(est.t).getUTCFullYear() ? ' ' + d.getUTCFullYear() : ''); };
@@ -825,7 +857,7 @@ const OBRAS = [
   { dc: 'eusebio', de: 48, ate: 118, licenciada: true, txt: 'works for the new stage, already licensed' },
   { dc: 'tambore', de: 20, ate: 74, licenciada: true, txt: 'works for the new stage, already licensed' },
   { dc: 'rioporto', de: 48, ate: 109, licenciada: true, txt: 'works for the new stage, already licensed' },
-  { dc: 'pecem1', de: 56, ate: 139, licenciada: true, txt: 'works for the new stage, conditional on reused water' }
+  { dc: 'itaitinga', de: 56, ate: 139, licenciada: true, txt: 'works for the new stage, conditional on reused water' }
 ];
 const EQUIP_EXTRA = { osasco: { de: -120, unidades: 30 } };   // resfriadores instalados além da potência licenciada
 
@@ -929,7 +961,7 @@ const copiaDoDia = (dc, dia) => !ocorrencias(dc, dia).some(o => o.tp === 'copia'
 const PONTO = '<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.6" fill="currentColor"/></svg>';
 const ROTULO = { crit: 'open case', warn: 'technical alert', ok: 'on track' };
 const stTxt = (st, txt) => `<span class="st-txt t-${st}">${PONTO}${txt || ROTULO[st]}</span>`;
-$('#legenda').innerHTML = '<span class="t-mudo" style="font-size:12px">Simulated sites:</span>' + ['crit', 'warn', 'ok'].map(s => stTxt(s)).join('') + '<span class="leg-real">registered facility (real)</span>';
+$('#legenda').innerHTML = '<span class="t-mudo" style="font-size:12px">Simulated sites:</span>' + ['crit', 'warn', 'ok'].map(s => stTxt(s)).join('') + '<span class="leg-real">registered facility (real)</span><span class="leg-caso">case under public scrutiny (real)</span>';
 const PAPEIS = {
   amb: ['Environmental agencies\' queue', 'In the live platform, each agency sees only the sites in its own state. Click a state on the map to filter.', [['todos', 'All'], ['pend', 'With issues'], ['ce', 'Ceará pilot']]],
   rec: ['REDATA obligations', 'In the live platform, the tax authority sees the tax suspended at each stage next to what was delivered in return.', [['hab', 'Enabled'], ['pend', 'With issues'], ['todos', 'All']]],
@@ -992,7 +1024,7 @@ function cartaoLugar() {
     const e = estados.find(x => x.uf === est.uf), k = SUB_DE[est.uf]; L = DCS.filter(d => d.uf === est.uf); const s = soma(L);
     olho = 'State · Subsystem ' + SUBS[k].nome; titulo = e ? e.nome : est.uf; aprox = 'Zoom to the state'; vazio = 'No simulated data centre in this state.';
     pares = par('Environmental agency', ORGAO[est.uf]) + par('Data centres', s.n) + par('Load', nf(s.mw) + ' MW') + par('Water this month', milC(s.ag) + ' thousand m³') + par('With issues', s.pend) + parPop(popUf(est.uf)) + (INV ? par('Registered facilities (real)', invUf(est.uf)) : '');
-    extra = geracaoUf(est.uf) + (est.uf === 'CE' ? acudesResumo() + rimasResumo() : '');
+    extra = geracaoUf(est.uf) + (est.uf === 'CE' ? acudesResumo() + rimasResumo() : '') + notaEstado(est.uf);
   }
   porSituacao(L);
   return `<section class="painel cartao"><h2 class="olho">${olho}</h2><p class="cartao-t">${titulo}</p><dl class="pares">${pares}</dl>${extra}</section>` +
@@ -1000,7 +1032,7 @@ function cartaoLugar() {
     `<section class="painel acoes"><button class="bt" data-aprox="1">${aprox}</button><button class="bt" data-volta="1">Back to the list</button></section>`;
 }
 function cartaoInfo() {
-  const a = est.info; if (a.k === 'inv') return cartaoInventario(); if (a.k === 'regmun' && INV) return cartaoRegMun(a.id);
+  const a = est.info; if (a.k === 'inv') return cartaoInventario(); if (a.k === 'caso') return cartaoCaso(a.id); if (a.k === 'regmun' && INV) return cartaoRegMun(a.id);
   const x = cartaoInfoExtra(a); let olho, titulo, txt;
   if (x) [olho, titulo, txt] = x;
   else if (a.k === 'usina') { const u = USINAS[a.id]; olho = 'Renewable plant · illustrative position'; titulo = `${TIPO_USINA[u.tipo]} · ${u.local}`;
@@ -1113,6 +1145,7 @@ const MES_ABR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 
 const mesAno = s => MES_ABR[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);           // '2026-09' -> 'Sep 2026'
 const diaReal = s => +s.slice(8, 10) + ' ' + MES_ABR[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);  // '2026-12-04' -> '4 Dec 2026'
 const real = () => '<i class="origem o-real">real data</i>';
+const proposta = () => '<i class="origem o-prop">proposal</i>';       // o que o projeto propõe, não dado
 function curvaSvg(v, cap) {                // medidor da concessionária: carga a cada 5 minutos nas últimas 24 horas
   const W = 340, H = 60, max = Math.max(cap, ...v) * 1.1, x = i => 4 + i * (W - 8) / (v.length - 1), y = q => H - 13 - q / max * (H - 22);
   const L = v.map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q).toFixed(1)).join('');
@@ -1553,6 +1586,7 @@ function desenhaCena(t) {                // t em segundos; parado quando a anima
     c.moveTo(d.tx, d.ty - d.larg / 2 - 2); c.lineTo(clamp(d.tx, d.lx + 8, d.lx + d.lw - 8), d.ly + d.lh);
   }
   c.stroke();
+  if (est.cam.casos) desenhaCasos(c);              // casos públicos por cima dos pinos: o losango é pequeno e não pode sumir
   if (est.cam.redes) desenhaEtiquetas(c);
   if (est.cam.inventario) desenhaRegistro(c, t);
   if (est.cam.satelites) desenhaSatelites(c, t);
@@ -1561,6 +1595,7 @@ function desenhaCena(t) {                // t em segundos; parado quando a anima
 /* quem está sob o ponteiro: data center, usina, cabo, linha, município, região ou estado */
 function alvoEm(x, y) {
   const alto = alvoAlto(x, y); if (alto) return alto;
+  if (est.cam.casos) { const a = alvoCaso(x, y); if (a) return a; }      // o losango vem antes dos pinos, que podem cobri-lo na vista do país
   let m = null;
   for (const d of DCS) if (d.vis && distSeg(x, y, d.bx, d.by, d.tx, d.ty) <= Math.max(7, d.larg / 2 + 4) && (m === null || d.pd < m.pd)) m = d;
   if (m) return { k: 'dc', id: m.id };
@@ -1972,7 +2007,7 @@ function alvoInventario(x, y) {              // o anel mais próximo do centro s
 }
 function dicaInventario(i) {
   const m = INV.muns[i];
-  return `<b>${m.nome}, ${m.uf}</b><br>${m.n} ${m.n === 1 ? 'facility' : 'facilities'} in the open registry · ${nf(m.redes)} network presences<br><span class="t-mudo">real data, read 4 Dec 2026 · counts only</span>`;
+  return `<b>${m.nome}, ${m.uf}</b><br>${m.n} ${m.n === 1 ? 'facility' : 'facilities'} in the open registry · ${nf(m.redes)} network presences<br><span class="t-mudo">real data, read ${diaReal(INV.lido_em)} · counts only</span>`;
 }
 function faixaInventario() {                 // resumo no topo da coluna da direita, em todas as abas
   if (!INV) return '';
@@ -1995,10 +2030,19 @@ function cartaoInventario() {
     ind('NIC.br and Cetic.br mapping' + origem('Nov 2025'), '465 + 89', 'potentially private data centres, plus public bodies with their own network; five sources consulted in May–June 2025') +
     ind('Anatel White Paper' + origem('2025'), '196', 'data centres in Brazil; Anatel plans a national data-centre dashboard') +
     '<p class="nota" style="margin-top:6px">According to NIC.br, no universal public registry identifies data centres in Brazil, so each count depends on its sources.</p>' +
-    '<h3 class="olho sub">Demand on the grid</h3>' +
+    '<h3 class="olho sub">Requested and measured</h3>' +
+    '<p class="nota">A connection request is not a data centre in operation. VISOR shows requests with their source and never adds them to what is measured.</p>' +
+    '<ol class="funil">' +
+    `<li><span class="f-et">Requested ${real()}</span>` +
     ind('Projects in the federal connection process' + origem('EPE'), '26.2 GW', 'November 2025, up from 19.8 GW in September 2025') +
     ind('Data-centre access requests to the bulk grid' + origem('ONS'), '38 · 7,040 MW', 'formalised in February 2026; 20 of them in São Paulo, with 3,914 MW') +
-    ind('First competitive allocation' + origem('ONS'), '228 MW', 'October 2026, São Paulo: 3 data-centre projects won; 7 projects with 451 MW of qualified demand competed') +
+    ind('First competitive allocation' + origem('ONS'), '228 MW', 'October 2026, São Paulo: 3 data-centre projects won; 7 projects with 451 MW of qualified demand competed') + '</li>' +
+    `<li><span class="f-et">Measured · VISOR ${origem('simulated in the pilot')}</span><p class="nota">Each stage\'s load and water at the meter, published monthly. A request becomes a number on this page only once it is built and measured.</p></li>` +
+    '</ol>' +
+    `<h3 class="olho sub">Under public scrutiny ${real()}</h3><ul class="casos-l">` +
+    CASOS.map(k => `<li><button data-caso="${k.i}"><span>${k.lista[0]}</span><small>${k.lista[1]}</small></button></li>`).join('') +
+    '<li><button data-uf="PE"><span>Pernambuco</span><small>First data-centre licence; cancellation requested six months later</small></button></li></ul>' +
+    `<h3 class="olho sub">From pilot to scale ${proposta()}</h3>` + cronograma() +
     '</section>';
   return h + '<section class="painel acoes"><button class="bt" data-mostra-inv="1">Show on the map</button><button class="bt" data-prov="fontes">Data provenance</button><button class="bt" data-volta="1">Back to the list</button></section>';
 }
@@ -2007,15 +2051,74 @@ function cartaoRegMun(i) {
   let h = `<section class="painel cartao"><h2 class="olho">Registered facilities ${real()}</h2><p class="cartao-t">${m.nome}, ${m.uf}</p><dl class="pares">` +
     par('Facilities in the open registry', m.n) + par('Network presences', nf(m.redes)) + par('Hosting an internet exchange', m.ix) + par('First listed', m.ano) +
     par('Population (2022 Census)', nf(m.pop)) + par('Facilities per 100,000 people', nf(m.n / m.pop * 1e5, 1)) + '</dl>' +
-    `<p class="nota">Names and addresses are left out: the registry allows research use, not bulk redistribution. ${m.aprox ? 'No coordinates were declared here, so the ring sits on the town centre.' : 'The ring sits at the mean of the declared coordinates.'}</p></section>`;
+    `<p class="nota">Names and addresses are left out: the registry allows research use, not bulk redistribution. ${m.aprox ? 'No coordinates were declared here, so the ring sits on the town centre.' : 'The ring sits at the mean of the declared coordinates.'}</p>` +
+    CASOS.filter(k => k.mun === m.nome && k.uf === m.uf).map(k => `<p class="nota">A case under public scrutiny is mapped in this municipality. <button class="lk" data-caso="${k.i}">See the case</button></p>`).join('') + '</section>';
   if (L.length) h += `<section class="painel lista so"><h3 class="olho" style="padding:0 2px 6px">Simulated sites in this municipality</h3><ul>${L.map(d => itemDc(d)).join('')}</ul></section>`;
   return h + '<section class="painel acoes"><button class="bt" data-inv="1">National inventory</button><button class="bt" data-volta="1">Back to the list</button></section>';
 }
 
+
+/* ================= casos sob escrutínio público e cronograma do piloto à escala =================
+   Casos: fatos públicos sobre projetos anunciados (inquérito, licença), sem nome de empresa nem de projeto; posição aproximada.
+   Cronograma: o que a proposta pede, marcado como proposta, e não como dado. */
+const CASOS = [{
+  i: 0, uf: 'PA', mun: 'Belém', lon: -48.488, lat: -1.412, sx: -999, sy: -999, vis: false,
+  nome: 'Announced AI data centre, Belém (PA)', resumo: 'civil inquiry by the state prosecutor',
+  lista: ['Belém, PA', 'Announced AI data centre; civil inquiry by the state prosecutor'],
+  pares: [['Announced capacity', '7.5 → 100 MW'], ['Planned completion', 'Q2 2027'], ['Public inquiry', 'civil inquiry'], ['Position on the map', 'approximate']],
+  fatos: ['The Pará State Prosecutor\'s Office opened a civil inquiry into the project\'s legality and socio-environmental impacts, asking state and municipal agencies and the company for licensing information (reported on 17 Aug 2026).',
+    'The inquiry looks at riverside and fishing communities across the bay, about 4.5 km away. The diamond marks the port area it names.',
+    'In a 2026 TV report, the prosecutor said the city and state environment secretariats reported no licensing request.']
+}];
+function projetaCaso(k) { k.vis = proj(k.lon, k.lat, 0) && qx > -20 && qx < W + 20 && qy > -20 && qy < H + 20; k.sx = qx; k.sy = qy; return k.vis; }
+function desenhaCasos(c) {                  // losango fixo, sem pulso: o painel registra o caso, não o julga
+  const fo = foco && foco.k === 'caso' ? foco.id : est.info && est.info.k === 'caso' ? est.info.id : -1;
+  c.save();
+  for (const k of CASOS) {
+    if (!projetaCaso(k)) continue;
+    const f = k.i === fo, r = f ? 7.5 : 5.5, x = k.sx, y = k.sy - 1;
+    if (f) { c.beginPath(); c.arc(x, y, r + 5, 0, 6.2832); c.fillStyle = 'rgba(183,124,242,.22)'; c.fill(); }
+    c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath();
+    c.fillStyle = '#b77cf2'; c.fill(); c.lineWidth = f ? 2 : 1.4; c.strokeStyle = '#ffffff'; c.stroke();
+  }
+  c.restore();
+}
+function alvoCaso(x, y) { for (const k of CASOS) if (k.vis && Math.hypot(x - k.sx, y - (k.sy - 1)) <= 9) return { k: 'caso', id: k.i }; return null; }
+const dicaCaso = i => { const k = CASOS[i]; return `<b>Case under public scrutiny</b> · real data<br>${k.nome}<br><span class="t-mudo">${k.resumo} · click for facts and sources</span>`; };
+function cartaoCaso(i) {
+  const k = CASOS[i];
+  return `<section class="painel cartao"><h2 class="olho">Case under public scrutiny ${real()}</h2><p class="cartao-t">${k.nome}</p>` +
+    `<dl class="pares">${k.pares.map(([a, b]) => par(a, b)).join('')}</dl><ul class="fatos">${k.fatos.map(f => `<li>${f}</li>`).join('')}</ul>` +
+    '<p class="nota">VISOR does not judge the project. Under the protocol, any public support for this stage would come with the stage clause: water by source and in the peak month, energy by source, neighbours and the public account, measured and published monthly. Company and project names are left out.</p></section>' +
+    '<section class="painel acoes"><button class="bt" data-prov="fontes">Data provenance</button><button class="bt" data-inv="1">National inventory</button><button class="bt" data-volta="1">Back to the list</button></section>';
+}
+const CRONO = [
+  ['Dec 2026 – Apr 2027', 'Ceará', 'Draft decree and public consultation; agreements with FUNCEME and the State Comptroller'],
+  ['Apr 2027', 'Ceará', 'Decree signed'],
+  ['+100 days', 'Ceará', 'First monthly page, baselines and a retroactive test on public image archives'],
+  ['2027', 'Ceará', 'Consultative year, with a shadow test at one campus: self-reported figures against independent measurement'],
+  ['2028', 'Ceará · Pernambuco', 'Binding for new and pending licences in Ceará; Pernambuco joins as the second state'],
+  ['2029 – 2030', 'Other states', 'The kit is copied, with a shared auditor registry; the ten states with the most registered facilities hold 83% of them'],
+  ['2031 →', 'Federal', 'Federal criteria, if the tests pass']
+];
+function cronograma() {
+  return '<ol class="crono">' + CRONO.map(([q, o, t]) => `<li><b>${q}</b><span><em>${o}</em>${t}.</span></li>`).join('') + '</ol>' +
+    '<p class="nota">Cost to the state: about R$&nbsp;3.3 million in the first year and R$&nbsp;2.6 million a year after, with 10% contingency; about R$&nbsp;1.6 million a year for each state that joins. Meters and auditors are paid by licence holders. Team estimate at 2026 prices.</p>';
+}
+function notaEstado(uf) {                    // o que o cronograma e os casos públicos dizem de cada estado
+  if (uf === 'CE') return `<p class="nota"><b>Pilot state</b> ${proposta()} Decree by April 2027; consultative in 2027, with a shadow test at one campus; binding from 2028.</p>`;
+  if (uf === 'PE') return `<h3 class="olho sub">Why Pernambuco next ${real()}</h3><ul class="fatos">` +
+    '<li>The environmental agency\'s first data-centre licence, an installation licence for a project in Paranatama, came out in May 2026. After the agency said it would suspend it pending further studies, the developer asked to cancel it on 10 Nov 2026.</li>' +
+    '<li>The state prosecutor\'s office held a public hearing on data centres in Garanhuns on 11 Nov 2026.</li>' +
+    '<li>On 14 Oct 2026 the state launched a 90-day study of its digital infrastructure, run by a consultancy and paid for by three private companies.</li>' +
+    '<li>29 of the 99 reservoirs monitored by the state water agency were in collapse, below 10% of capacity, on 6 Nov 2026.</li></ul>' +
+    `<p class="nota">In the proposal, Pernambuco is the second state, from 2028 ${proposta()}. Sources in Data provenance.</p>`;
+  return CASOS.filter(k => k.uf === uf).map(k => `<p class="nota">${k.lista[0]}: ${k.lista[1].toLowerCase()} ${real()} <button class="lk" data-caso="${k.i}">See the case</button></p>`).join('');
+}
 /* ================= dicas ao passar o mouse ================= */
 const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
 function textoDica(a) {
-  const k = a.k, id = a.id; if (k === 'regmun' && INV) return dicaInventario(id);
+  const k = a.k, id = a.id; if (k === 'regmun' && INV) return dicaInventario(id); if (k === 'caso') return dicaCaso(id);
   const extra = dicaExtra(a); if (extra) return extra;
   if (k === 'uf') {
     const e = estados.find(x => x.uf === id), L = DCS.filter(d => d.uf === id);
@@ -2157,6 +2260,7 @@ $('#dir').addEventListener('click', ev => {
   else if (b.dataset.rh) { limpaLugar(); est.rh = b.dataset.rh; if (!est.cam.rh) { est.cam.rh = true; $('#cam-rh').checked = true; } tudo(); }
   else if (b.dataset.inv) { limpaLugar(); est.sel = null; est.info = { k: 'inv', id: 0 }; tudo(); }
   else if (b.dataset.regmun) { limpaLugar(); est.sel = null; est.info = { k: 'regmun', id: +b.dataset.regmun }; tudo(); }
+  else if (b.dataset.caso) { limpaLugar(); est.sel = null; est.info = { k: 'caso', id: +b.dataset.caso }; tudo(); }
   else if (b.dataset.uf) { limpaLugar(); est.sel = null; est.uf = b.dataset.uf; tudo(); }
   else if (b.dataset.mostraInv) { if (!est.cam.registro) { est.cam.registro = true; $('#cam-registro').checked = true; } irPara('br'); tudo(); if (faixaEstreita.matches) rola(palco, 'center'); }
   else if (b.dataset.prov) abreProv(b.dataset.prov);
@@ -2165,7 +2269,7 @@ $('#dir').addEventListener('click', ev => {
 $$('[data-papel]').forEach(b => b.addEventListener('click', () => { est.papel = b.dataset.papel; est.sel = null; $$('[data-papel]').forEach(x => x.setAttribute('aria-selected', x === b)); tudo(); }));
 $$('[data-avanca]').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.avanca; est.t = n ? est.t + n : 0; tudo(); }));
 $$('[data-vista]').forEach(b => b.addEventListener('click', () => irPara(b.dataset.vista)));
-const ITEM_DA_CAMADA = { usinas: ['usina'], cabos: ['cabo'], linhas: ['linha', 'sub'], satelites: ['sat'], inventario: ['registro'], acudes: ['acude'], registro: ['regmun'] };
+const ITEM_DA_CAMADA = { usinas: ['usina'], cabos: ['cabo'], linhas: ['linha', 'sub'], satelites: ['sat'], inventario: ['registro'], acudes: ['acude'], registro: ['regmun'], casos: ['caso'] };
 $$('[data-cam]').forEach(c => c.addEventListener('change', () => {
   const k = c.dataset.cam; est.cam[k] = c.checked;
   if (k === 'mun' || k === 'acudes') { if (c.checked) irPara('ce'); else if (k === 'mun') est.mun = null; }
@@ -2221,7 +2325,7 @@ window.monitor = { est, assenta, dcs: DCS,
   rede: () => REDE && { sitios: REDE.sitios.length, linhas: REDE.linhas.length },
   meioLinha: i => { const l = REDE.linhas[i], a = REDE.sitios[l.a], b = REDE.sitios[l.b]; return [(a.lon + b.lon) / 2, (a.lat + b.lat) / 2, l.kv, l.cls]; },
   sitio: i => REDE.sitios[i], acude: i => ACUDES[i], contexto: () => CTX, sensores: () => sensores.map(s => [s.dc, s.tipo, Math.round(s.sx), Math.round(s.sy)]),
-  registro: () => [REG.sx, REG.sy, REG.vis], inventario: () => INV && { total: INV.total, municipios: INV.muns.length, ufs: INV.ufs_n }, regmun: i => INV.muns[i], leituras: () => leituras.map(l => l.sat.id + ':' + l.dc.id + ':' + l.txt) };
+  registro: () => [REG.sx, REG.sy, REG.vis], inventario: () => INV && { total: INV.total, municipios: INV.muns.length, ufs: INV.ufs_n }, regmun: i => INV.muns[i], casos: () => CASOS.map(k => [k.lon, k.lat, k.nome]), leituras: () => leituras.map(l => l.sat.id + ':' + l.dc.id + ':' + l.txt) };
 })();
 </script>
 </body>

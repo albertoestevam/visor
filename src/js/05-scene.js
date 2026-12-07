@@ -342,6 +342,7 @@ function desenhaCena(t) {                // t em segundos; parado quando a anima
     c.moveTo(d.tx, d.ty - d.larg / 2 - 2); c.lineTo(clamp(d.tx, d.lx + 8, d.lx + d.lw - 8), d.ly + d.lh);
   }
   c.stroke();
+  if (est.cam.casos) desenhaCasos(c);              // casos públicos por cima dos pinos: o losango é pequeno e não pode sumir
   if (est.cam.redes) desenhaEtiquetas(c);
   if (est.cam.inventario) desenhaRegistro(c, t);
   if (est.cam.satelites) desenhaSatelites(c, t);
@@ -350,6 +351,7 @@ function desenhaCena(t) {                // t em segundos; parado quando a anima
 /* quem está sob o ponteiro: data center, usina, cabo, linha, município, região ou estado */
 function alvoEm(x, y) {
   const alto = alvoAlto(x, y); if (alto) return alto;
+  if (est.cam.casos) { const a = alvoCaso(x, y); if (a) return a; }      // o losango vem antes dos pinos, que podem cobri-lo na vista do país
   let m = null;
   for (const d of DCS) if (d.vis && distSeg(x, y, d.bx, d.by, d.tx, d.ty) <= Math.max(7, d.larg / 2 + 4) && (m === null || d.pd < m.pd)) m = d;
   if (m) return { k: 'dc', id: m.id };

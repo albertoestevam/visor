@@ -28,8 +28,8 @@ const RHS = {
 };
 // id, nome, município, UF, lon, lat, carga MW, capacidade contratada MW, PUE, % renovável, água em 30 dias (m³), limite da outorga (m³), habilitado no REDATA, fonte da água, região hidrográfica
 const DCS = [
-  ['pecem1', 'DC Pecém I', 'Caucaia', 'CE', -38.78, -3.63, 84, 120, 1.26, 100, 2150, 2400, 1, 'reuse and well', 'E'],
-  ['pecem2', 'DC Pecém II', 'São Gonçalo do Amarante', 'CE', -38.93, -3.60, 30, 45, 1.24, 100, 640, 900, 1, 'reuse', 'E'],
+  ['itaitinga', 'DC Itaitinga', 'Itaitinga', 'CE', -38.53, -3.97, 84, 120, 1.26, 100, 2150, 2400, 1, 'reuse and well', 'E'],
+  ['saogoncalo', 'DC São Gonçalo', 'São Gonçalo do Amarante', 'CE', -38.93, -3.60, 30, 45, 1.24, 100, 640, 900, 1, 'reuse', 'E'],
   ['fortcabo', 'DC Fortaleza Cabo', 'Fortaleza', 'CE', -38.46, -3.75, 62, 70, 1.48, 100, 24500, 27000, 0, 'public supply', 'E'],
   ['maracanau', 'DC Maracanaú', 'Maracanaú', 'CE', -38.63, -3.87, 28, 40, 1.31, 100, 905, 1000, 1, 'well', 'E'],
   ['eusebio', 'DC Eusébio', 'Eusébio', 'CE', -38.45, -3.89, 12, 16, 1.52, 100, 3615, 4200, 0, 'public supply', 'E'],
@@ -47,7 +47,7 @@ const DCS = [
   ['guaiba', 'DC Guaíba', 'Guaíba', 'RS', -51.32, -30.11, 40, 60, 1.22, 100, 930, 1200, 1, 'reuse', 'I'],
   ['curitiba', 'DC Curitiba', 'Curitiba', 'PR', -49.27, -25.43, 25, 32, 1.40, 100, 9800, 12000, 0, 'public supply', 'L'],
   ['joinville', 'DC Joinville', 'Joinville', 'SC', -48.85, -26.30, 15, 20, 1.45, 100, 5600, 7000, 0, 'public supply', 'I'],
-  ['belem', 'DC Belém', 'Belém', 'PA', -48.47, -1.40, 10, 16, 1.35, 90, 240, 320, 1, 'reuse', 'B'],
+  ['para', 'DC Pará', 'Belém', 'PA', -48.45, -1.44, 10, 16, 1.35, 90, 240, 320, 1, 'reuse', 'B'],
   ['manaus', 'DC Manaus', 'Manaus', 'AM', -60.02, -3.08, 8, 12, 1.60, 80, 2200, 3000, 0, 'well', 'A']
 ].map(a => ({ id: a[0], nome: a[1], mun: a[2], uf: a[3], lon: a[4], lat: a[5], mw: a[6], cap: a[7], pue: a[8], ren: a[9], agua: a[10], out: a[11], redata: !!a[12], fonte: a[13], rh: a[14], sub: SUB_DE[a[3]], fase: frac(a[0]) * 6.28 }));
 const DC = {}; DCS.forEach(d => { DC[d.id] = d; });
@@ -97,7 +97,7 @@ const TIPOS = {
 };
 // ini: dia em que o alerta abre; corr: dia em que a empresa corrige dentro do prazo; fim: dia em que regulariza depois de o processo abrir
 const ROTEIRO = [
-  { dc: 'pecem1', tp: 'ger', ini: -41, fim: 34, det: '46 h of generator use in 30 days; grid outages and declared tests add up to 9 h.' },
+  { dc: 'itaitinga', tp: 'ger', ini: -41, fim: 34, det: '46 h of generator use in 30 days; grid outages and declared tests add up to 9 h.' },
   { dc: 'hortolandia', tp: 'capt', ini: -12, corr: 10, det: '58.0 thousand m³ in 30 days; the water permit allows 56.0 thousand m³.' },
   { dc: 'rioporto', tp: 'semagua', ini: -6, fim: 21, det: 'Withdrawal telemetry stopped arriving; without the data, the water and heat balance cannot be checked.' },
   { dc: 'fortcabo', tp: 'sub', ini: -20, corr: 6, det: 'A 4.1% gap between the sum of the sub-meters and the utility meter.' },
@@ -105,7 +105,7 @@ const ROTEIRO = [
   { dc: 'guaiba', tp: 'horim', ini: -2, corr: 5, det: 'The hour meter shows 14 h of generator use; the utility recorded 3 h of outages.' },
   { dc: 'campinas', tp: 'ruido', ini: 12, corr: 31, det: '52 dB(A) at night at the site boundary; the licence sets 50 dB(A).' },
   { dc: 'tambore', tp: 'recl', ini: 26, corr: 38, det: 'Seven residents\' reports unanswered for more than ten days.' },
-  { dc: 'pecem2', tp: 'semagua', ini: 41, corr: 47, det: 'Withdrawal telemetry stopped arriving.' },
+  { dc: 'saogoncalo', tp: 'semagua', ini: 41, corr: 47, det: 'Withdrawal telemetry stopped arriving.' },
   { dc: 'curitiba', tp: 'capt', ini: 55, fim: 112, det: 'Withdrawal 6% above the permit limit over 30 days.' },
   { dc: 'jundiai', tp: 'entrega', ini: 63, corr: 80, det: 'Report on supply to the domestic market filed late.' },
   { dc: 'osasco', tp: 'sub', ini: 78, corr: 90, det: 'A 3.2% gap between the sum of the sub-meters and the utility meter.' },
@@ -142,7 +142,7 @@ function fase(o, t) {
 // pedidos de nova fase: dupla capacidade (série verde da empresa + folga pública)
 const PEDIDOS = [
   { dc: 'tambore', mw: 40, em: -14, dec: [[16, 'approve', 'Green series for 12 months and headroom in the grid and the basin.']], opera: 75 },
-  { dc: 'pecem1', mw: 60, em: -20, dec: [[-18, 'defer', 'Series not green: there is an open case.'], [52, 'approve with conditions', 'Series back to green; new stage conditional on reused water.']], opera: 140 },
+  { dc: 'itaitinga', mw: 60, em: -20, dec: [[-18, 'defer', 'Series not green: there is an open case.'], [52, 'approve with conditions', 'Series back to green; new stage conditional on reused water.']], opera: 140 },
   { dc: 'rioporto', mw: 25, em: 2, dec: [[4, 'defer', 'Grey Rule: water data are missing; without proof, no stage is released.'], [44, 'approve', 'Complete data and a green series.']], opera: 110 },
   { dc: 'eusebio', mw: 10, em: 30, dec: [[48, 'approve reduced', 'Green series, but basin headroom cannot take the 10 MW; a 6 MW stage was approved.']], opera: 120, final: 6 },
   { dc: 'maracanau', mw: 15, em: 40, dec: [[58, 'deny', 'Open case and no basin headroom for the new stage.']] }
@@ -158,8 +158,8 @@ function pedidoEm(p, t) {
 /* ================= estado e relógio ================= */
 // uf, mun e rh: lugar aberto no cartão da direita; sel: data center com a ficha aberta; info: usina, cabo ou linha clicada
 const est = { t: 0, papel: 'amb', filtro: { amb: 'todos', rec: 'hab', pub: 'todos' }, uf: null, mun: null, rh: null, sel: null, info: null, vista: 'br',
-  cam: { sin: true, rh: false, mun: false, linhas: true, usinas: false, estresse: false, cabos: true, calor: false, satelites: true, redes: true, inventario: true, acudes: false, registro: true }, giro: false, pausa: false };
-const DIA0 = Date.UTC(2027, 2, 15), MES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], MES_C = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  cam: { sin: true, rh: false, mun: false, linhas: true, usinas: false, estresse: false, cabos: true, calor: false, satelites: true, redes: true, inventario: true, acudes: false, registro: true, casos: true }, giro: false, pausa: false };
+const DIA0 = Date.UTC(2026, 11, 7), MES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], MES_C = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dataDe = t => new Date(DIA0 + t * 864e5);
 const fData = t => { const d = dataDe(t); return String(d.getUTCDate()).padStart(2, '0') + ' ' + MES[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
 const fDia = t => { const d = dataDe(t); return d.getUTCDate() + ' ' + MES_C[d.getUTCMonth()] + (d.getUTCFullYear() !== dataDe(est.t).getUTCFullYear() ? ' ' + d.getUTCFullYear() : ''); };

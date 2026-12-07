@@ -2,7 +2,7 @@
 const PONTO = '<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.6" fill="currentColor"/></svg>';
 const ROTULO = { crit: 'open case', warn: 'technical alert', ok: 'on track' };
 const stTxt = (st, txt) => `<span class="st-txt t-${st}">${PONTO}${txt || ROTULO[st]}</span>`;
-$('#legenda').innerHTML = '<span class="t-mudo" style="font-size:12px">Simulated sites:</span>' + ['crit', 'warn', 'ok'].map(s => stTxt(s)).join('') + '<span class="leg-real">registered facility (real)</span>';
+$('#legenda').innerHTML = '<span class="t-mudo" style="font-size:12px">Simulated sites:</span>' + ['crit', 'warn', 'ok'].map(s => stTxt(s)).join('') + '<span class="leg-real">registered facility (real)</span><span class="leg-caso">case under public scrutiny (real)</span>';
 const PAPEIS = {
   amb: ['Environmental agencies\' queue', 'In the live platform, each agency sees only the sites in its own state. Click a state on the map to filter.', [['todos', 'All'], ['pend', 'With issues'], ['ce', 'Ceará pilot']]],
   rec: ['REDATA obligations', 'In the live platform, the tax authority sees the tax suspended at each stage next to what was delivered in return.', [['hab', 'Enabled'], ['pend', 'With issues'], ['todos', 'All']]],
@@ -65,7 +65,7 @@ function cartaoLugar() {
     const e = estados.find(x => x.uf === est.uf), k = SUB_DE[est.uf]; L = DCS.filter(d => d.uf === est.uf); const s = soma(L);
     olho = 'State · Subsystem ' + SUBS[k].nome; titulo = e ? e.nome : est.uf; aprox = 'Zoom to the state'; vazio = 'No simulated data centre in this state.';
     pares = par('Environmental agency', ORGAO[est.uf]) + par('Data centres', s.n) + par('Load', nf(s.mw) + ' MW') + par('Water this month', milC(s.ag) + ' thousand m³') + par('With issues', s.pend) + parPop(popUf(est.uf)) + (INV ? par('Registered facilities (real)', invUf(est.uf)) : '');
-    extra = geracaoUf(est.uf) + (est.uf === 'CE' ? acudesResumo() + rimasResumo() : '');
+    extra = geracaoUf(est.uf) + (est.uf === 'CE' ? acudesResumo() + rimasResumo() : '') + notaEstado(est.uf);
   }
   porSituacao(L);
   return `<section class="painel cartao"><h2 class="olho">${olho}</h2><p class="cartao-t">${titulo}</p><dl class="pares">${pares}</dl>${extra}</section>` +
@@ -73,7 +73,7 @@ function cartaoLugar() {
     `<section class="painel acoes"><button class="bt" data-aprox="1">${aprox}</button><button class="bt" data-volta="1">Back to the list</button></section>`;
 }
 function cartaoInfo() {
-  const a = est.info; if (a.k === 'inv') return cartaoInventario(); if (a.k === 'regmun' && INV) return cartaoRegMun(a.id);
+  const a = est.info; if (a.k === 'inv') return cartaoInventario(); if (a.k === 'caso') return cartaoCaso(a.id); if (a.k === 'regmun' && INV) return cartaoRegMun(a.id);
   const x = cartaoInfoExtra(a); let olho, titulo, txt;
   if (x) [olho, titulo, txt] = x;
   else if (a.k === 'usina') { const u = USINAS[a.id]; olho = 'Renewable plant · illustrative position'; titulo = `${TIPO_USINA[u.tipo]} · ${u.local}`;
