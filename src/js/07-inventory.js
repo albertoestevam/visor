@@ -73,7 +73,6 @@ function cartaoInventario() {
     `<h3 class="olho sub">Under public scrutiny ${real()}</h3><ul class="casos-l">` +
     CASOS.map(k => `<li><button data-caso="${k.i}"><span>${k.lista[0]}</span><small>${k.lista[1]}</small></button></li>`).join('') +
     '<li><button data-uf="PE"><span>Pernambuco</span><small>First data-centre licence; cancellation requested six months later</small></button></li></ul>' +
-    `<h3 class="olho sub">From pilot to scale ${proposta()}</h3>` + cronograma() +
     '</section>';
   return h + '<section class="painel acoes"><button class="bt" data-mostra-inv="1">Show on the map</button><button class="bt" data-prov="fontes">Data provenance</button><button class="bt" data-volta="1">Back to the list</button></section>';
 }
@@ -89,9 +88,8 @@ function cartaoRegMun(i) {
 }
 
 
-/* ================= casos sob escrutínio público e cronograma do piloto à escala =================
-   Casos: fatos públicos sobre projetos anunciados (inquérito, licença), sem nome de empresa nem de projeto; posição aproximada.
-   Cronograma: o que a proposta pede, marcado como proposta, e não como dado. */
+/* ================= casos sob escrutínio público =================
+   Fatos públicos sobre projetos anunciados (inquérito, licença), sem nome de empresa nem de projeto; posição aproximada. */
 const CASOS = [{
   i: 0, uf: 'PA', mun: 'Belém', lon: -48.488, lat: -1.412, sx: -999, sy: -999, vis: false,
   nome: 'Announced AI data centre, Belém (PA)', resumo: 'civil inquiry by the state prosecutor',
@@ -123,26 +121,12 @@ function cartaoCaso(i) {
     '<p class="nota">VISOR does not judge the project. Under the protocol, any public support for this stage would come with the stage clause: water by source and in the peak month, energy by source, neighbours and the public account, measured and published monthly. Company and project names are left out.</p></section>' +
     '<section class="painel acoes"><button class="bt" data-prov="fontes">Data provenance</button><button class="bt" data-inv="1">National inventory</button><button class="bt" data-volta="1">Back to the list</button></section>';
 }
-const CRONO = [
-  ['Dec 2026 – Apr 2027', 'Ceará', 'Draft decree and public consultation; agreements with FUNCEME and the State Comptroller'],
-  ['Apr 2027', 'Ceará', 'Decree signed'],
-  ['+100 days', 'Ceará', 'First monthly page, baselines and a retroactive test on public image archives'],
-  ['2027', 'Ceará', 'Consultative year, with a shadow test at one campus: self-reported figures against independent measurement'],
-  ['2028', 'Ceará · Pernambuco', 'Binding for new and pending licences in Ceará; Pernambuco joins as the second state'],
-  ['2029 – 2030', 'Other states', 'The kit is copied, with a shared auditor registry; the ten states with the most registered facilities hold 83% of them'],
-  ['2031 →', 'Federal', 'Federal criteria, if the tests pass']
-];
-function cronograma() {
-  return '<ol class="crono">' + CRONO.map(([q, o, t]) => `<li><b>${q}</b><span><em>${o}</em>${t}.</span></li>`).join('') + '</ol>' +
-    '<p class="nota">Cost to the state: about R$&nbsp;3.3 million in the first year and R$&nbsp;2.6 million a year after, with 10% contingency; about R$&nbsp;1.6 million a year for each state that joins. Meters and auditors are paid by licence holders. Team estimate at 2026 prices.</p>';
-}
-function notaEstado(uf) {                    // o que o cronograma e os casos públicos dizem de cada estado
-  if (uf === 'CE') return `<p class="nota"><b>Pilot state</b> ${proposta()} Decree by April 2027; consultative in 2027, with a shadow test at one campus; binding from 2028.</p>`;
-  if (uf === 'PE') return `<h3 class="olho sub">Why Pernambuco next ${real()}</h3><ul class="fatos">` +
+function notaEstado(uf) {                    // o que os casos públicos dizem de cada estado
+  if (uf === 'PE') return `<h3 class="olho sub">Under public scrutiny ${real()}</h3><ul class="fatos">` +
     '<li>The environmental agency\'s first data-centre licence, an installation licence for a project in Paranatama, came out in May 2026. After the agency said it would suspend it pending further studies, the developer asked to cancel it on 10 Nov 2026.</li>' +
     '<li>The state prosecutor\'s office held a public hearing on data centres in Garanhuns on 11 Nov 2026.</li>' +
     '<li>On 14 Oct 2026 the state launched a 90-day study of its digital infrastructure, run by a consultancy and paid for by three private companies.</li>' +
     '<li>29 of the 99 reservoirs monitored by the state water agency were in collapse, below 10% of capacity, on 6 Nov 2026.</li></ul>' +
-    `<p class="nota">In the proposal, Pernambuco is the second state, from 2028 ${proposta()}. Sources in Data provenance.</p>`;
+    '<p class="nota">Facts from public acts and the press; no company or project names. Sources in Data provenance.</p>';
   return CASOS.filter(k => k.uf === uf).map(k => `<p class="nota">${k.lista[0]}: ${k.lista[1].toLowerCase()} ${real()} <button class="lk" data-caso="${k.i}">See the case</button></p>`).join('');
 }

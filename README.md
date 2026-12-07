@@ -18,15 +18,15 @@ Every layer and number in the panel carries one of three labels. The same labels
 | **Simulated** | The 21 monitored sites and everything about them: load, water, sensors, residents' reports, cases, satellite readings, the public log and the date in the header. They show how the protocol would work. **No simulated site matches a real facility.** |
 | **Illustrative** | Renewable plants, submarine cables, water-stress areas and heat halos: approximate positions that explain context. They enter no calculation. |
 
-The calendar *From pilot to scale*, in the National inventory, is marked **proposal**: it is what the policy asks for, not data. The panel shows no forecasts.
+The panel shows what is measured or registered. It carries no forecasts and no implementation calendar: those are in the proposal document.
 
 ## What you can do in the panel
 
 - Switch between four viewers: environmental agency, tax authority, grid and water agencies (ONS & ANA) and the public. Each sees a different queue and a different site card.
 - Move the simulated date (+7 days, +30, Restart) and watch alerts turn into cases or close.
-- Open a site card: the three balances, the legal ladder, sub-meters, sensors outside the fence, satellite screening and the public log of daily fingerprints.
+- Open a site card: the three balances, the six-step sanction ladder, sub-meters, sensors outside the fence, satellite screening and the public log of daily fingerprints.
 - Turn map layers on and off, click any state, ring or pin, and zoom in to see the sensors around a site.
-- Open the **National inventory**: real counts, connection requests set apart from what is measured, cases under public scrutiny and the proposed calendar from pilot to scale.
+- Open the **National inventory**: real counts, connection requests set apart from what is measured, and cases under public scrutiny.
 - The **Data provenance** dialog lists every source. The addresses `#provenance` and `#panels` open the dialog directly.
 
 ## Run it locally

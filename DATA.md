@@ -59,11 +59,9 @@ Real data were read on **7 December 2026**, the same day the simulated clock sta
 - **Sources:** IBGE state boundaries and municipal boundaries of Ceará, taken from the public copies *geodata-br-states* and *geodata-br*; ANA river basin regions (SNIRH), generalised outline.
 - **Processing:** simplified for the web and stored as integers. The colouring of states by electricity subsystem is an approximation by state.
 
-## Proposal
+## What VISOR does not show
 
-The calendar **From pilot to scale** in the National inventory is what the Right to Grow proposal asks for, labelled **proposal**; it is not data: decree in Ceará by April 2027, a consultative 2027 with a shadow test at one campus, binding from 2028 with Pernambuco as the second state, other states in 2029–2030 and federal criteria from 2031 if the tests pass. Its costs are the team's estimate at 2026 prices.
-
-VISOR is a monitoring panel: it shows no forecasts. Connection requests, cited in the National inventory, are real figures and are never added to what is measured.
+VISOR is a monitoring panel: it shows no forecasts and no implementation calendar. Connection requests, cited in the National inventory, are real figures and are never added to what is measured.
 
 ## Simulated for the pilot
 

@@ -3,7 +3,6 @@ const MES_ABR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 
 const mesAno = s => MES_ABR[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);           // '2026-09' -> 'Sep 2026'
 const diaReal = s => +s.slice(8, 10) + ' ' + MES_ABR[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);  // '2026-12-04' -> '4 Dec 2026'
 const real = () => '<i class="origem o-real">real data</i>';
-const proposta = () => '<i class="origem o-prop">proposal</i>';       // o que o projeto propõe, não dado
 function curvaSvg(v, cap) {                // medidor da concessionária: carga a cada 5 minutos nas últimas 24 horas
   const W = 340, H = 60, max = Math.max(cap, ...v) * 1.1, x = i => 4 + i * (W - 8) / (v.length - 1), y = q => H - 13 - q / max * (H - 22);
   const L = v.map((q, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(q).toFixed(1)).join('');

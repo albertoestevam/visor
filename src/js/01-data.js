@@ -129,15 +129,15 @@ function ocorrencias(dc, ate) {
   }
   return r;
 }
-const ESCADA = ['Public warning, with a deadline', 'One-off or daily fine', 'Loss of incentives and public credit', 'Water-permit restriction or partial suspension', 'Licence suspended or revoked'];
+const ESCADA = ['Public warning and deadline', 'Fine', 'Tax incentives suspended', 'Expansions and new permits frozen', 'Partial suspension', 'Licence revoked'];
 function fase(o, t) {
   if (t < o.ini) return null;
   const prazo = TIPOS[o.tp].cinza ? 15 : 30, venc = o.ini + prazo;
   if (o.corr != null && o.corr <= venc) return t < o.corr ? { f: 'alerta', resta: venc - t, venc } : null;
   if (t < venc) return { f: 'alerta', resta: venc - t, venc };
   if (o.fim != null && t >= o.fim) return null;
-  const degrau = Math.min(5, 1 + Math.floor((t - venc) / 30));
-  return { f: 'processo', degrau, desde: venc, prox: degrau < 5 ? venc + degrau * 30 : null };
+  const degrau = Math.min(ESCADA.length, 1 + Math.floor((t - venc) / 30));
+  return { f: 'processo', degrau, desde: venc, prox: degrau < ESCADA.length ? venc + degrau * 30 : null };
 }
 // pedidos de nova fase: dupla capacidade (série verde da empresa + folga pública)
 const PEDIDOS = [
